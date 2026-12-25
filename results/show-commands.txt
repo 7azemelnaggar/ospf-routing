@@ -1,0 +1,2083 @@
+OSPF MULTI-AREA PROJECT - FINAL OUTPUTS (FRRouting 8.4 on GNS3)
+Captured: 2026-12-12 15:51
+Area 0: R4,R5,R6 (+ ABR uplinks R1-R4, R4-R7)   Area 1: R1,R2,R3   Area 2: R7,R8,R9
+
+
+========================= R1 =========================
+
+R1# show ip ospf neighbor
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+4.4.4.4           1 Full/-          1m51s             38.086s 10.0.0.1        eth0:10.0.0.2                        0     0     0
+2.2.2.2           1 Full/-          1m47s             37.422s 10.1.0.2        eth1:10.1.0.1                        0     0     0
+3.3.3.3           1 Full/-          1m52s             37.081s 10.1.0.6        eth2:10.1.0.5                        0     0     0
+
+R1# show ip route ospf
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+O   1.1.1.1/32 [110/0] is directly connected, lo, weight 1, 00:02:00
+O>* 2.2.2.2/32 [110/10] via 10.1.0.2, eth1, weight 1, 00:01:50
+O>* 3.3.3.3/32 [110/10] via 10.1.0.6, eth2, weight 1, 00:01:51
+O>* 4.4.4.4/32 [110/10] via 10.0.0.1, eth0, weight 1, 00:01:45
+O>* 5.5.5.5/32 [110/20] via 10.0.0.1, eth0, weight 1, 00:01:45
+O>* 6.6.6.6/32 [110/20] via 10.0.0.1, eth0, weight 1, 00:01:45
+O>* 7.7.7.7/32 [110/20] via 10.0.0.1, eth0, weight 1, 00:01:45
+O>* 8.8.8.8/32 [110/30] via 10.0.0.1, eth0, weight 1, 00:01:45
+O>* 9.9.9.9/32 [110/30] via 10.0.0.1, eth0, weight 1, 00:01:45
+O   10.0.0.0/30 [110/10] is directly connected, eth0, weight 1, 00:02:00
+O>* 10.0.0.4/30 [110/20] via 10.0.0.1, eth0, weight 1, 00:01:45
+O>* 10.0.0.8/30 [110/20] via 10.0.0.1, eth0, weight 1, 00:01:45
+O>* 10.0.0.12/30 [110/20] via 10.0.0.1, eth0, weight 1, 00:01:45
+O>* 10.0.0.16/30 [110/30] via 10.0.0.1, eth0, weight 1, 00:01:45
+O   10.1.0.0/30 [110/10] is directly connected, eth1, weight 1, 00:02:00
+O   10.1.0.4/30 [110/10] is directly connected, eth2, weight 1, 00:02:00
+O>* 10.1.0.8/30 [110/20] via 10.1.0.2, eth1, weight 1, 00:01:50
+  *                      via 10.1.0.6, eth2, weight 1, 00:01:50
+O>* 10.2.0.0/30 [110/30] via 10.0.0.1, eth0, weight 1, 00:01:45
+O>* 10.2.0.4/30 [110/30] via 10.0.0.1, eth0, weight 1, 00:01:45
+O>* 10.2.0.8/30 [110/40] via 10.0.0.1, eth0, weight 1, 00:01:45
+O   192.168.1.0/24 [110/10] is directly connected, eth3, weight 1, 00:02:00
+O>* 192.168.2.0/24 [110/20] via 10.1.0.2, eth1, weight 1, 00:01:50
+O>* 192.168.3.0/24 [110/20] via 10.1.0.6, eth2, weight 1, 00:01:51
+O>* 192.168.4.0/24 [110/20] via 10.0.0.1, eth0, weight 1, 00:01:45
+O>* 192.168.5.0/24 [110/30] via 10.0.0.1, eth0, weight 1, 00:01:45
+O>* 192.168.6.0/24 [110/30] via 10.0.0.1, eth0, weight 1, 00:01:45
+O>* 192.168.7.0/24 [110/30] via 10.0.0.1, eth0, weight 1, 00:01:45
+O>* 192.168.8.0/24 [110/40] via 10.0.0.1, eth0, weight 1, 00:01:45
+O>* 192.168.9.0/24 [110/40] via 10.0.0.1, eth0, weight 1, 00:01:45
+
+R1# show interface brief
+! Cisco "show ip ospf interface brief" equivalent (part 1): interface / status / IP summary
+Interface       Status  VRF             Addresses
+---------       ------  ---             ---------
+eth0            up      default         10.0.0.2/30
+eth1            up      default         10.1.0.1/30
+eth2            up      default         10.1.0.5/30
+eth3            up      default         192.168.1.1/24
+eth4            up      default         
+lo              up      default         1.1.1.1/32
+
+R1# show ip ospf interface
+! Cisco "show ip ospf interface brief" equivalent (part 2): OSPF area, cost, network type, state per interface
+eth0 is up
+  ifindex 26, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.0.0.2/30, Broadcast 10.0.0.3, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 1.1.1.1, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 5.186s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+eth1 is up
+  ifindex 27, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.1.0.1/30, Broadcast 10.1.0.3, Area 0.0.0.1
+  MTU mismatch detection: enabled
+  Router ID 1.1.1.1, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 5.186s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+eth2 is up
+  ifindex 29, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.1.0.5/30, Broadcast 10.1.0.7, Area 0.0.0.1
+  MTU mismatch detection: enabled
+  Router ID 1.1.1.1, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 5.187s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+eth3 is up
+  ifindex 31, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 192.168.1.1/24, Broadcast 192.168.1.255, Area 0.0.0.1
+  MTU mismatch detection: enabled
+  Router ID 1.1.1.1, Network Type BROADCAST, Cost: 10
+  Transmit Delay is 1 sec, State DR, Priority 1
+  Designated Router (ID) 1.1.1.1 Interface Address 192.168.1.1/24
+  No backup designated router on this network
+  Multicast group memberships: <None>
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    No Hellos (Passive interface)
+  Neighbor Count is 0, Adjacent neighbor count is 0
+lo is up
+  ifindex 1, MTU 65536 bytes, BW 0 Mbit <UP,LOOPBACK,RUNNING>
+  Internet Address 1.1.1.1/32, Broadcast 1.1.1.1, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 1.1.1.1, Network Type LOOPBACK, Cost: 10
+  Transmit Delay is 1 sec, State Loopback, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: <None>
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in inactive
+  Neighbor Count is 0, Adjacent neighbor count is 0
+
+R1# show ip ospf
+! Cisco "show ip protocols" equivalent (part 1): router ID, ABR status, areas, SPF timers
+ OSPF Routing Process, Router ID: 1.1.1.1
+ Supports only single TOS (TOS0) routes
+ This implementation conforms to RFC2328
+ RFC1583Compatibility flag is disabled
+ OpaqueCapability flag is disabled
+ Initial SPF scheduling delay 0 millisec(s)
+ Minimum hold time between consecutive SPFs 50 millisec(s)
+ Maximum hold time between consecutive SPFs 5000 millisec(s)
+ Hold time multiplier is currently 1
+ SPF algorithm last executed 1m35s ago
+ Last SPF duration 236 usecs
+ SPF timer is inactive
+ LSA minimum interval 5000 msecs
+ LSA minimum arrival 1000 msecs
+ Write Multiplier set to 20 
+ Refresh timer 10 secs
+ Maximum multiple paths(ECMP) supported 64
+ Administrative distance 110
+ This router is an ABR, ABR type is: Alternative Cisco
+ Number of external LSA 0. Checksum Sum 0x00000000
+ Number of opaque AS LSA 0. Checksum Sum 0x00000000
+ Number of areas attached to this router: 2
+ Area ID: 0.0.0.0 (Backbone)
+   Number of interfaces in this area: Total: 2, Active: 2
+   Number of fully adjacent neighbors in this area: 1
+   Area has no authentication
+   SPF algorithm executed 9 times
+   Number of LSA 21
+   Number of router LSA 5. Checksum Sum 0x00013f86
+   Number of network LSA 0. Checksum Sum 0x00000000
+   Number of summary LSA 16. Checksum Sum 0x0006872e
+   Number of ASBR summary LSA 0. Checksum Sum 0x00000000
+   Number of NSSA LSA 0. Checksum Sum 0x00000000
+   Number of opaque link LSA 0. Checksum Sum 0x00000000
+   Number of opaque area LSA 0. Checksum Sum 0x00000000
+
+ Area ID: 0.0.0.1
+   Shortcutting mode: Default, S-bit consensus: no
+   Number of interfaces in this area: Total: 3, Active: 3
+   Number of fully adjacent neighbors in this area: 2
+   Area has no authentication
+   Number of full virtual adjacencies going through this area: 0
+   SPF algorithm executed 8 times
+   Number of LSA 24
+   Number of router LSA 3. Checksum Sum 0x000236e0
+   Number of network LSA 0. Checksum Sum 0x00000000
+   Number of summary LSA 21. Checksum Sum 0x0009b2db
+   Number of ASBR summary LSA 0. Checksum Sum 0x00000000
+   Number of NSSA LSA 0. Checksum Sum 0x00000000
+   Number of opaque link LSA 0. Checksum Sum 0x00000000
+   Number of opaque area LSA 0. Checksum Sum 0x00000000
+
+R1# show running-config ospfd
+! Cisco "show ip protocols" equivalent (part 2): "Routing for Networks" = network ... area ... statements, passive interfaces
+Building configuration...
+
+Current configuration:
+!
+frr version 8.4_git
+frr defaults traditional
+hostname R1
+!
+interface eth0
+ description to-R4 (area 0)
+ ip ospf network point-to-point
+exit
+!
+interface eth1
+ description to-R2 (area 1)
+ ip ospf network point-to-point
+exit
+!
+interface eth2
+ description to-R3 (area 1)
+ ip ospf network point-to-point
+exit
+!
+interface eth3
+ description LAN1
+ ip ospf passive
+exit
+!
+router ospf
+ ospf router-id 1.1.1.1
+ network 1.1.1.1/32 area 0
+ network 10.0.0.0/30 area 0
+ network 10.1.0.0/30 area 1
+ network 10.1.0.4/30 area 1
+ network 192.168.1.0/24 area 1
+exit
+!
+end
+
+R1# show ip ospf database
+       OSPF Router with ID (1.1.1.1)
+
+                Router Link States (Area 0.0.0.0)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Link count
+1.1.1.1        1.1.1.1          116 0x80000006 0x44a7 3
+4.4.4.4        4.4.4.4          126 0x8000000b 0xbf44 10
+5.5.5.5        5.5.5.5          157 0x80000007 0x1492 6
+6.6.6.6        6.6.6.6          157 0x80000007 0x0c88 6
+7.7.7.7        7.7.7.7          102 0x80000006 0x1a81 3
+
+                Summary Link States (Area 0.0.0.0)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Route
+2.2.2.2        1.1.1.1          122 0x80000002 0x53f2 2.2.2.2/32
+3.3.3.3        1.1.1.1          122 0x80000001 0x271c 3.3.3.3/32
+8.8.8.8        7.7.7.7          185 0x80000001 0x8b8b 8.8.8.8/32
+9.9.9.9        7.7.7.7          185 0x80000001 0x5db5 9.9.9.9/32
+10.1.0.0       1.1.1.1          132 0x80000001 0x1136 10.1.0.0/30
+10.1.0.4       1.1.1.1          132 0x80000001 0xe85a 10.1.0.4/30
+10.1.0.8       1.1.1.1          122 0x80000001 0x2510 10.1.0.8/30
+10.2.0.0       7.7.7.7          199 0x80000001 0x50dd 10.2.0.0/30
+10.2.0.4       7.7.7.7          199 0x80000001 0x2802 10.2.0.4/30
+10.2.0.8       7.7.7.7          185 0x80000001 0x64b7 10.2.0.8/30
+192.168.1.0    1.1.1.1          132 0x80000001 0xf4ef 192.168.1.0/24
+192.168.2.0    1.1.1.1          122 0x80000002 0x4c8c 192.168.2.0/24
+192.168.3.0    1.1.1.1          122 0x80000001 0x4395 192.168.3.0/24
+192.168.7.0    7.7.7.7          199 0x80000001 0xfdc8 192.168.7.0/24
+192.168.8.0    7.7.7.7          185 0x80000001 0x5764 192.168.8.0/24
+192.168.9.0    7.7.7.7          185 0x80000001 0x4c6e 192.168.9.0/24
+
+                Router Link States (Area 0.0.0.1)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Link count
+1.1.1.1        1.1.1.1           92 0x80000007 0x7caa 5
+2.2.2.2        2.2.2.2          123 0x80000007 0xe120 6
+3.3.3.3        3.3.3.3          129 0x80000007 0xd916 6
+
+                Summary Link States (Area 0.0.0.1)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Route
+1.1.1.1        1.1.1.1          132 0x80000001 0x1f36 1.1.1.1/32
+4.4.4.4        1.1.1.1          116 0x80000001 0xf846 4.4.4.4/32
+5.5.5.5        1.1.1.1          116 0x80000001 0x2f02 5.5.5.5/32
+6.6.6.6        1.1.1.1          116 0x80000001 0x012c 6.6.6.6/32
+7.7.7.7        1.1.1.1          116 0x80000001 0xd256 7.7.7.7/32
+8.8.8.8        1.1.1.1          116 0x80000001 0x0912 8.8.8.8/32
+9.9.9.9        1.1.1.1          116 0x80000001 0xda3c 9.9.9.9/32
+10.0.0.0       1.1.1.1          132 0x80000001 0x1d2b 10.0.0.0/30
+10.0.0.4       1.1.1.1          116 0x80000001 0x59e0 10.0.0.4/30
+10.0.0.8       1.1.1.1          116 0x80000001 0x3105 10.0.0.8/30
+10.0.0.12      1.1.1.1          116 0x80000001 0x0929 10.0.0.12/30
+10.0.0.16      1.1.1.1          116 0x80000001 0x45de 10.0.0.16/30
+10.2.0.0       1.1.1.1          116 0x80000001 0xcd64 10.2.0.0/30
+10.2.0.4       1.1.1.1          116 0x80000001 0xa588 10.2.0.4/30
+10.2.0.8       1.1.1.1          116 0x80000001 0xe13e 10.2.0.8/30
+192.168.4.0    1.1.1.1          116 0x80000001 0x389f 192.168.4.0/24
+192.168.5.0    1.1.1.1          116 0x80000001 0x913b 192.168.5.0/24
+192.168.6.0    1.1.1.1          116 0x80000001 0x8645 192.168.6.0/24
+192.168.7.0    1.1.1.1          116 0x80000001 0x7b4f 192.168.7.0/24
+192.168.8.0    1.1.1.1          116 0x80000001 0xd4ea 192.168.8.0/24
+192.168.9.0    1.1.1.1          116 0x80000001 0xc9f4 192.168.9.0/24
+
+
+========================= R2 =========================
+
+R2# show ip ospf neighbor
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+1.1.1.1           1 Full/-          2m05s             35.219s 10.1.0.1        eth0:10.1.0.2                        0     0     0
+3.3.3.3           1 Full/-          3m10s             39.639s 10.1.0.10       eth2:10.1.0.9                        0     0     0
+
+R2# show ip route ospf
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+O>* 1.1.1.1/32 [110/10] via 10.1.0.1, eth0, weight 1, 00:01:58
+O   2.2.2.2/32 [110/0] is directly connected, lo, weight 1, 00:03:22
+O>* 3.3.3.3/32 [110/10] via 10.1.0.10, eth2, weight 1, 00:03:03
+O>* 4.4.4.4/32 [110/20] via 10.1.0.1, eth0, weight 1, 00:01:58
+O>* 5.5.5.5/32 [110/30] via 10.1.0.1, eth0, weight 1, 00:01:58
+O>* 6.6.6.6/32 [110/30] via 10.1.0.1, eth0, weight 1, 00:01:58
+O>* 7.7.7.7/32 [110/30] via 10.1.0.1, eth0, weight 1, 00:01:58
+O>* 8.8.8.8/32 [110/40] via 10.1.0.1, eth0, weight 1, 00:01:58
+O>* 9.9.9.9/32 [110/40] via 10.1.0.1, eth0, weight 1, 00:01:58
+O>* 10.0.0.0/30 [110/20] via 10.1.0.1, eth0, weight 1, 00:01:58
+O>* 10.0.0.4/30 [110/30] via 10.1.0.1, eth0, weight 1, 00:01:58
+O>* 10.0.0.8/30 [110/30] via 10.1.0.1, eth0, weight 1, 00:01:58
+O>* 10.0.0.12/30 [110/30] via 10.1.0.1, eth0, weight 1, 00:01:58
+O>* 10.0.0.16/30 [110/40] via 10.1.0.1, eth0, weight 1, 00:01:58
+O   10.1.0.0/30 [110/10] is directly connected, eth0, weight 1, 00:03:23
+O>* 10.1.0.4/30 [110/20] via 10.1.0.1, eth0, weight 1, 00:00:53
+  *                      via 10.1.0.10, eth2, weight 1, 00:00:53
+O   10.1.0.8/30 [110/10] is directly connected, eth2, weight 1, 00:03:22
+O>* 10.2.0.0/30 [110/40] via 10.1.0.1, eth0, weight 1, 00:01:58
+O>* 10.2.0.4/30 [110/40] via 10.1.0.1, eth0, weight 1, 00:01:58
+O>* 10.2.0.8/30 [110/50] via 10.1.0.1, eth0, weight 1, 00:01:58
+O>* 192.168.1.0/24 [110/20] via 10.1.0.1, eth0, weight 1, 00:01:58
+O   192.168.2.0/24 [110/10] is directly connected, eth1, weight 1, 00:03:22
+O>* 192.168.3.0/24 [110/20] via 10.1.0.10, eth2, weight 1, 00:03:03
+O>* 192.168.4.0/24 [110/30] via 10.1.0.1, eth0, weight 1, 00:01:58
+O>* 192.168.5.0/24 [110/40] via 10.1.0.1, eth0, weight 1, 00:01:58
+O>* 192.168.6.0/24 [110/40] via 10.1.0.1, eth0, weight 1, 00:01:58
+O>* 192.168.7.0/24 [110/40] via 10.1.0.1, eth0, weight 1, 00:01:58
+O>* 192.168.8.0/24 [110/50] via 10.1.0.1, eth0, weight 1, 00:01:58
+O>* 192.168.9.0/24 [110/50] via 10.1.0.1, eth0, weight 1, 00:01:58
+
+R2# show interface brief
+! Cisco "show ip ospf interface brief" equivalent (part 1): interface / status / IP summary
+Interface       Status  VRF             Addresses
+---------       ------  ---             ---------
+eth0            up      default         10.1.0.2/30
+eth1            up      default         192.168.2.1/24
+eth2            up      default         10.1.0.9/30
+eth3            up      default         
+eth4            up      default         
+lo              up      default         2.2.2.2/32
+
+R2# show ip ospf interface
+! Cisco "show ip ospf interface brief" equivalent (part 2): OSPF area, cost, network type, state per interface
+eth0 is up
+  ifindex 28, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.1.0.2/30, Broadcast 10.1.0.3, Area 0.0.0.1
+  MTU mismatch detection: enabled
+  Router ID 2.2.2.2, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 2.276s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+eth1 is up
+  ifindex 30, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 192.168.2.1/24, Broadcast 192.168.2.255, Area 0.0.0.1
+  MTU mismatch detection: enabled
+  Router ID 2.2.2.2, Network Type BROADCAST, Cost: 10
+  Transmit Delay is 1 sec, State DR, Priority 1
+  Designated Router (ID) 2.2.2.2 Interface Address 192.168.2.1/24
+  No backup designated router on this network
+  Multicast group memberships: <None>
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    No Hellos (Passive interface)
+  Neighbor Count is 0, Adjacent neighbor count is 0
+eth2 is up
+  ifindex 32, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.1.0.9/30, Broadcast 10.1.0.11, Area 0.0.0.1
+  MTU mismatch detection: enabled
+  Router ID 2.2.2.2, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 2.276s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+lo is up
+  ifindex 1, MTU 65536 bytes, BW 0 Mbit <UP,LOOPBACK,RUNNING>
+  Internet Address 2.2.2.2/32, Broadcast 2.2.2.2, Area 0.0.0.1
+  MTU mismatch detection: enabled
+  Router ID 2.2.2.2, Network Type LOOPBACK, Cost: 10
+  Transmit Delay is 1 sec, State Loopback, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: <None>
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in inactive
+  Neighbor Count is 0, Adjacent neighbor count is 0
+
+R2# show ip ospf
+! Cisco "show ip protocols" equivalent (part 1): router ID, ABR status, areas, SPF timers
+ OSPF Routing Process, Router ID: 2.2.2.2
+ Supports only single TOS (TOS0) routes
+ This implementation conforms to RFC2328
+ RFC1583Compatibility flag is disabled
+ OpaqueCapability flag is disabled
+ Initial SPF scheduling delay 0 millisec(s)
+ Minimum hold time between consecutive SPFs 50 millisec(s)
+ Maximum hold time between consecutive SPFs 5000 millisec(s)
+ Hold time multiplier is currently 1
+ SPF algorithm last executed 1m00s ago
+ Last SPF duration 100 usecs
+ SPF timer is inactive
+ LSA minimum interval 5000 msecs
+ LSA minimum arrival 1000 msecs
+ Write Multiplier set to 20 
+ Refresh timer 10 secs
+ Maximum multiple paths(ECMP) supported 64
+ Administrative distance 110
+ Number of external LSA 0. Checksum Sum 0x00000000
+ Number of opaque AS LSA 0. Checksum Sum 0x00000000
+ Number of areas attached to this router: 1
+ Area ID: 0.0.0.1
+   Shortcutting mode: Default, S-bit consensus: no
+   Number of interfaces in this area: Total: 4, Active: 4
+   Number of fully adjacent neighbors in this area: 2
+   Area has no authentication
+   Number of full virtual adjacencies going through this area: 0
+   SPF algorithm executed 12 times
+   Number of LSA 24
+   Number of router LSA 3. Checksum Sum 0x000236e0
+   Number of network LSA 0. Checksum Sum 0x00000000
+   Number of summary LSA 21. Checksum Sum 0x0009b2db
+   Number of ASBR summary LSA 0. Checksum Sum 0x00000000
+   Number of NSSA LSA 0. Checksum Sum 0x00000000
+   Number of opaque link LSA 0. Checksum Sum 0x00000000
+   Number of opaque area LSA 0. Checksum Sum 0x00000000
+
+R2# show running-config ospfd
+! Cisco "show ip protocols" equivalent (part 2): "Routing for Networks" = network ... area ... statements, passive interfaces
+Building configuration...
+
+Current configuration:
+!
+frr version 8.4_git
+frr defaults traditional
+hostname R2
+!
+interface eth0
+ description to-R1
+ ip ospf network point-to-point
+exit
+!
+interface eth1
+ description LAN2
+ ip ospf passive
+exit
+!
+interface eth2
+ description to-R3
+ ip ospf network point-to-point
+exit
+!
+router ospf
+ ospf router-id 2.2.2.2
+ network 2.2.2.2/32 area 1
+ network 10.1.0.0/30 area 1
+ network 10.1.0.8/30 area 1
+ network 192.168.2.0/24 area 1
+exit
+!
+end
+
+R2# show ip ospf database
+       OSPF Router with ID (2.2.2.2)
+
+                Router Link States (Area 0.0.0.1)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Link count
+1.1.1.1        1.1.1.1          111 0x80000007 0x7caa 5
+2.2.2.2        2.2.2.2          140 0x80000007 0xe120 6
+3.3.3.3        3.3.3.3          146 0x80000007 0xd916 6
+
+                Summary Link States (Area 0.0.0.1)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Route
+1.1.1.1        1.1.1.1          151 0x80000001 0x1f36 1.1.1.1/32
+4.4.4.4        1.1.1.1          135 0x80000001 0xf846 4.4.4.4/32
+5.5.5.5        1.1.1.1          135 0x80000001 0x2f02 5.5.5.5/32
+6.6.6.6        1.1.1.1          135 0x80000001 0x012c 6.6.6.6/32
+7.7.7.7        1.1.1.1          135 0x80000001 0xd256 7.7.7.7/32
+8.8.8.8        1.1.1.1          135 0x80000001 0x0912 8.8.8.8/32
+9.9.9.9        1.1.1.1          135 0x80000001 0xda3c 9.9.9.9/32
+10.0.0.0       1.1.1.1          151 0x80000001 0x1d2b 10.0.0.0/30
+10.0.0.4       1.1.1.1          135 0x80000001 0x59e0 10.0.0.4/30
+10.0.0.8       1.1.1.1          135 0x80000001 0x3105 10.0.0.8/30
+10.0.0.12      1.1.1.1          135 0x80000001 0x0929 10.0.0.12/30
+10.0.0.16      1.1.1.1          135 0x80000001 0x45de 10.0.0.16/30
+10.2.0.0       1.1.1.1          135 0x80000001 0xcd64 10.2.0.0/30
+10.2.0.4       1.1.1.1          135 0x80000001 0xa588 10.2.0.4/30
+10.2.0.8       1.1.1.1          135 0x80000001 0xe13e 10.2.0.8/30
+192.168.4.0    1.1.1.1          135 0x80000001 0x389f 192.168.4.0/24
+192.168.5.0    1.1.1.1          135 0x80000001 0x913b 192.168.5.0/24
+192.168.6.0    1.1.1.1          135 0x80000001 0x8645 192.168.6.0/24
+192.168.7.0    1.1.1.1          135 0x80000001 0x7b4f 192.168.7.0/24
+192.168.8.0    1.1.1.1          135 0x80000001 0xd4ea 192.168.8.0/24
+192.168.9.0    1.1.1.1          135 0x80000001 0xc9f4 192.168.9.0/24
+
+
+========================= R3 =========================
+
+R3# show ip ospf neighbor
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+1.1.1.1           1 Full/-          2m28s             37.410s 10.1.0.5        eth0:10.1.0.6                        0     0     0
+2.2.2.2           1 Full/-          3m28s             32.170s 10.1.0.9        eth2:10.1.0.10                       0     0     0
+
+R3# show ip route ospf
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+O>* 1.1.1.1/32 [110/10] via 10.1.0.5, eth0, weight 1, 00:02:26
+O>* 2.2.2.2/32 [110/10] via 10.1.0.9, eth2, weight 1, 00:03:21
+O   3.3.3.3/32 [110/0] is directly connected, lo, weight 1, 00:03:41
+O>* 4.4.4.4/32 [110/20] via 10.1.0.5, eth0, weight 1, 00:02:20
+O>* 5.5.5.5/32 [110/30] via 10.1.0.5, eth0, weight 1, 00:02:20
+O>* 6.6.6.6/32 [110/30] via 10.1.0.5, eth0, weight 1, 00:02:20
+O>* 7.7.7.7/32 [110/30] via 10.1.0.5, eth0, weight 1, 00:02:20
+O>* 8.8.8.8/32 [110/40] via 10.1.0.5, eth0, weight 1, 00:02:20
+O>* 9.9.9.9/32 [110/40] via 10.1.0.5, eth0, weight 1, 00:02:20
+O>* 10.0.0.0/30 [110/20] via 10.1.0.5, eth0, weight 1, 00:02:26
+O>* 10.0.0.4/30 [110/30] via 10.1.0.5, eth0, weight 1, 00:02:20
+O>* 10.0.0.8/30 [110/30] via 10.1.0.5, eth0, weight 1, 00:02:20
+O>* 10.0.0.12/30 [110/30] via 10.1.0.5, eth0, weight 1, 00:02:20
+O>* 10.0.0.16/30 [110/40] via 10.1.0.5, eth0, weight 1, 00:02:20
+O>* 10.1.0.0/30 [110/20] via 10.1.0.5, eth0, weight 1, 00:02:26
+  *                      via 10.1.0.9, eth2, weight 1, 00:02:26
+O   10.1.0.4/30 [110/10] is directly connected, eth0, weight 1, 00:03:41
+O   10.1.0.8/30 [110/10] is directly connected, eth2, weight 1, 00:03:41
+O>* 10.2.0.0/30 [110/40] via 10.1.0.5, eth0, weight 1, 00:02:20
+O>* 10.2.0.4/30 [110/40] via 10.1.0.5, eth0, weight 1, 00:02:20
+O>* 10.2.0.8/30 [110/50] via 10.1.0.5, eth0, weight 1, 00:02:20
+O>* 192.168.1.0/24 [110/20] via 10.1.0.5, eth0, weight 1, 00:02:26
+O>* 192.168.2.0/24 [110/20] via 10.1.0.9, eth2, weight 1, 00:03:21
+O   192.168.3.0/24 [110/10] is directly connected, eth1, weight 1, 00:03:41
+O>* 192.168.4.0/24 [110/30] via 10.1.0.5, eth0, weight 1, 00:02:20
+O>* 192.168.5.0/24 [110/40] via 10.1.0.5, eth0, weight 1, 00:02:20
+O>* 192.168.6.0/24 [110/40] via 10.1.0.5, eth0, weight 1, 00:02:20
+O>* 192.168.7.0/24 [110/40] via 10.1.0.5, eth0, weight 1, 00:02:20
+O>* 192.168.8.0/24 [110/50] via 10.1.0.5, eth0, weight 1, 00:02:20
+O>* 192.168.9.0/24 [110/50] via 10.1.0.5, eth0, weight 1, 00:02:20
+
+R3# show interface brief
+! Cisco "show ip ospf interface brief" equivalent (part 1): interface / status / IP summary
+Interface       Status  VRF             Addresses
+---------       ------  ---             ---------
+eth0            up      default         10.1.0.6/30
+eth1            up      default         192.168.3.1/24
+eth2            up      default         10.1.0.10/30
+eth3            up      default         
+eth4            up      default         
+lo              up      default         3.3.3.3/32
+
+R3# show ip ospf interface
+! Cisco "show ip ospf interface brief" equivalent (part 2): OSPF area, cost, network type, state per interface
+eth0 is up
+  ifindex 21, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.1.0.6/30, Broadcast 10.1.0.7, Area 0.0.0.1
+  MTU mismatch detection: enabled
+  Router ID 3.3.3.3, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 4.185s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+eth1 is up
+  ifindex 22, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 192.168.3.1/24, Broadcast 192.168.3.255, Area 0.0.0.1
+  MTU mismatch detection: enabled
+  Router ID 3.3.3.3, Network Type BROADCAST, Cost: 10
+  Transmit Delay is 1 sec, State DR, Priority 1
+  Designated Router (ID) 3.3.3.3 Interface Address 192.168.3.1/24
+  No backup designated router on this network
+  Multicast group memberships: <None>
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    No Hellos (Passive interface)
+  Neighbor Count is 0, Adjacent neighbor count is 0
+eth2 is up
+  ifindex 23, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.1.0.10/30, Broadcast 10.1.0.11, Area 0.0.0.1
+  MTU mismatch detection: enabled
+  Router ID 3.3.3.3, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 4.185s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+lo is up
+  ifindex 1, MTU 65536 bytes, BW 0 Mbit <UP,LOOPBACK,RUNNING>
+  Internet Address 3.3.3.3/32, Broadcast 3.3.3.3, Area 0.0.0.1
+  MTU mismatch detection: enabled
+  Router ID 3.3.3.3, Network Type LOOPBACK, Cost: 10
+  Transmit Delay is 1 sec, State Loopback, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: <None>
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in inactive
+  Neighbor Count is 0, Adjacent neighbor count is 0
+
+R3# show ip ospf
+! Cisco "show ip protocols" equivalent (part 1): router ID, ABR status, areas, SPF timers
+ OSPF Routing Process, Router ID: 3.3.3.3
+ Supports only single TOS (TOS0) routes
+ This implementation conforms to RFC2328
+ RFC1583Compatibility flag is disabled
+ OpaqueCapability flag is disabled
+ Initial SPF scheduling delay 0 millisec(s)
+ Minimum hold time between consecutive SPFs 50 millisec(s)
+ Maximum hold time between consecutive SPFs 5000 millisec(s)
+ Hold time multiplier is currently 1
+ SPF algorithm last executed 1m18s ago
+ Last SPF duration 137 usecs
+ SPF timer is inactive
+ LSA minimum interval 5000 msecs
+ LSA minimum arrival 1000 msecs
+ Write Multiplier set to 20 
+ Refresh timer 10 secs
+ Maximum multiple paths(ECMP) supported 64
+ Administrative distance 110
+ Number of external LSA 0. Checksum Sum 0x00000000
+ Number of opaque AS LSA 0. Checksum Sum 0x00000000
+ Number of areas attached to this router: 1
+ Area ID: 0.0.0.1
+   Shortcutting mode: Default, S-bit consensus: no
+   Number of interfaces in this area: Total: 4, Active: 4
+   Number of fully adjacent neighbors in this area: 2
+   Area has no authentication
+   Number of full virtual adjacencies going through this area: 0
+   SPF algorithm executed 12 times
+   Number of LSA 24
+   Number of router LSA 3. Checksum Sum 0x000236e0
+   Number of network LSA 0. Checksum Sum 0x00000000
+   Number of summary LSA 21. Checksum Sum 0x0009b2db
+   Number of ASBR summary LSA 0. Checksum Sum 0x00000000
+   Number of NSSA LSA 0. Checksum Sum 0x00000000
+   Number of opaque link LSA 0. Checksum Sum 0x00000000
+   Number of opaque area LSA 0. Checksum Sum 0x00000000
+
+R3# show running-config ospfd
+! Cisco "show ip protocols" equivalent (part 2): "Routing for Networks" = network ... area ... statements, passive interfaces
+Building configuration...
+
+Current configuration:
+!
+frr version 8.4_git
+frr defaults traditional
+hostname R3
+!
+interface eth0
+ description to-R1
+ ip ospf network point-to-point
+exit
+!
+interface eth1
+ description LAN3
+ ip ospf passive
+exit
+!
+interface eth2
+ description to-R2
+ ip ospf network point-to-point
+exit
+!
+router ospf
+ ospf router-id 3.3.3.3
+ network 3.3.3.3/32 area 1
+ network 10.1.0.4/30 area 1
+ network 10.1.0.8/30 area 1
+ network 192.168.3.0/24 area 1
+exit
+!
+end
+
+R3# show ip ospf database
+       OSPF Router with ID (3.3.3.3)
+
+                Router Link States (Area 0.0.0.1)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Link count
+1.1.1.1        1.1.1.1          128 0x80000007 0x7caa 5
+2.2.2.2        2.2.2.2          158 0x80000007 0xe120 6
+3.3.3.3        3.3.3.3          163 0x80000007 0xd916 6
+
+                Summary Link States (Area 0.0.0.1)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Route
+1.1.1.1        1.1.1.1          168 0x80000001 0x1f36 1.1.1.1/32
+4.4.4.4        1.1.1.1          153 0x80000001 0xf846 4.4.4.4/32
+5.5.5.5        1.1.1.1          153 0x80000001 0x2f02 5.5.5.5/32
+6.6.6.6        1.1.1.1          153 0x80000001 0x012c 6.6.6.6/32
+7.7.7.7        1.1.1.1          153 0x80000001 0xd256 7.7.7.7/32
+8.8.8.8        1.1.1.1          153 0x80000001 0x0912 8.8.8.8/32
+9.9.9.9        1.1.1.1          153 0x80000001 0xda3c 9.9.9.9/32
+10.0.0.0       1.1.1.1          168 0x80000001 0x1d2b 10.0.0.0/30
+10.0.0.4       1.1.1.1          153 0x80000001 0x59e0 10.0.0.4/30
+10.0.0.8       1.1.1.1          153 0x80000001 0x3105 10.0.0.8/30
+10.0.0.12      1.1.1.1          153 0x80000001 0x0929 10.0.0.12/30
+10.0.0.16      1.1.1.1          153 0x80000001 0x45de 10.0.0.16/30
+10.2.0.0       1.1.1.1          153 0x80000001 0xcd64 10.2.0.0/30
+10.2.0.4       1.1.1.1          153 0x80000001 0xa588 10.2.0.4/30
+10.2.0.8       1.1.1.1          153 0x80000001 0xe13e 10.2.0.8/30
+192.168.4.0    1.1.1.1          153 0x80000001 0x389f 192.168.4.0/24
+192.168.5.0    1.1.1.1          153 0x80000001 0x913b 192.168.5.0/24
+192.168.6.0    1.1.1.1          153 0x80000001 0x8645 192.168.6.0/24
+192.168.7.0    1.1.1.1          153 0x80000001 0x7b4f 192.168.7.0/24
+192.168.8.0    1.1.1.1          153 0x80000001 0xd4ea 192.168.8.0/24
+192.168.9.0    1.1.1.1          153 0x80000001 0xc9f4 192.168.9.0/24
+
+
+========================= R4 =========================
+
+R4# show ip ospf neighbor
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+1.1.1.1           1 Full/-          2m44s             30.157s 10.0.0.2        eth0:10.0.0.1                        0     0     0
+7.7.7.7           1 Full/-          3m46s             33.387s 10.0.0.6        eth1:10.0.0.5                        0     0     0
+5.5.5.5           1 Full/-          3m44s             36.211s 10.0.0.10       eth2:10.0.0.9                        0     0     0
+6.6.6.6           1 Full/-          3m44s             36.242s 10.0.0.14       eth3:10.0.0.13                       0     0     0
+
+R4# show ip route ospf
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+O>* 1.1.1.1/32 [110/10] via 10.0.0.2, eth0, weight 1, 00:02:37
+O>* 2.2.2.2/32 [110/20] via 10.0.0.2, eth0, weight 1, 00:02:37
+O>* 3.3.3.3/32 [110/20] via 10.0.0.2, eth0, weight 1, 00:02:37
+O   4.4.4.4/32 [110/0] is directly connected, lo, weight 1, 00:03:57
+O>* 5.5.5.5/32 [110/10] via 10.0.0.10, eth2, weight 1, 00:03:41
+O>* 6.6.6.6/32 [110/10] via 10.0.0.14, eth3, weight 1, 00:03:41
+O>* 7.7.7.7/32 [110/10] via 10.0.0.6, eth1, weight 1, 00:03:39
+O>* 8.8.8.8/32 [110/20] via 10.0.0.6, eth1, weight 1, 00:03:39
+O>* 9.9.9.9/32 [110/20] via 10.0.0.6, eth1, weight 1, 00:03:39
+O   10.0.0.0/30 [110/10] is directly connected, eth0, weight 1, 00:03:57
+O   10.0.0.4/30 [110/10] is directly connected, eth1, weight 1, 00:03:57
+O   10.0.0.8/30 [110/10] is directly connected, eth2, weight 1, 00:03:57
+O   10.0.0.12/30 [110/10] is directly connected, eth3, weight 1, 00:03:57
+O>* 10.0.0.16/30 [110/20] via 10.0.0.10, eth2, weight 1, 00:02:21
+  *                       via 10.0.0.14, eth3, weight 1, 00:02:21
+O>* 10.1.0.0/30 [110/20] via 10.0.0.2, eth0, weight 1, 00:02:37
+O>* 10.1.0.4/30 [110/20] via 10.0.0.2, eth0, weight 1, 00:02:37
+O>* 10.1.0.8/30 [110/30] via 10.0.0.2, eth0, weight 1, 00:02:37
+O>* 10.2.0.0/30 [110/20] via 10.0.0.6, eth1, weight 1, 00:03:39
+O>* 10.2.0.4/30 [110/20] via 10.0.0.6, eth1, weight 1, 00:03:39
+O>* 10.2.0.8/30 [110/30] via 10.0.0.6, eth1, weight 1, 00:03:39
+O>* 192.168.1.0/24 [110/20] via 10.0.0.2, eth0, weight 1, 00:02:37
+O>* 192.168.2.0/24 [110/30] via 10.0.0.2, eth0, weight 1, 00:02:37
+O>* 192.168.3.0/24 [110/30] via 10.0.0.2, eth0, weight 1, 00:02:37
+O   192.168.4.0/24 [110/10] is directly connected, eth4, weight 1, 00:03:57
+O>* 192.168.5.0/24 [110/20] via 10.0.0.10, eth2, weight 1, 00:03:41
+O>* 192.168.6.0/24 [110/20] via 10.0.0.14, eth3, weight 1, 00:03:41
+O>* 192.168.7.0/24 [110/20] via 10.0.0.6, eth1, weight 1, 00:03:39
+O>* 192.168.8.0/24 [110/30] via 10.0.0.6, eth1, weight 1, 00:03:39
+O>* 192.168.9.0/24 [110/30] via 10.0.0.6, eth1, weight 1, 00:03:39
+
+R4# show interface brief
+! Cisco "show ip ospf interface brief" equivalent (part 1): interface / status / IP summary
+Interface       Status  VRF             Addresses
+---------       ------  ---             ---------
+eth0            up      default         10.0.0.1/30
+eth1            up      default         10.0.0.5/30
+eth2            up      default         10.0.0.9/30
+eth3            up      default         10.0.0.13/30
+eth4            up      default         192.168.4.1/24
+lo              up      default         4.4.4.4/32
+
+R4# show ip ospf interface
+! Cisco "show ip ospf interface brief" equivalent (part 2): OSPF area, cost, network type, state per interface
+eth0 is up
+  ifindex 36, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.0.0.1/30, Broadcast 10.0.0.3, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 4.4.4.4, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 8.644s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+eth1 is up
+  ifindex 37, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.0.0.5/30, Broadcast 10.0.0.7, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 4.4.4.4, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 8.644s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+eth2 is up
+  ifindex 38, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.0.0.9/30, Broadcast 10.0.0.11, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 4.4.4.4, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 8.644s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+eth3 is up
+  ifindex 39, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.0.0.13/30, Broadcast 10.0.0.15, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 4.4.4.4, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 8.644s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+eth4 is up
+  ifindex 40, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 192.168.4.1/24, Broadcast 192.168.4.255, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 4.4.4.4, Network Type BROADCAST, Cost: 10
+  Transmit Delay is 1 sec, State DR, Priority 1
+  Designated Router (ID) 4.4.4.4 Interface Address 192.168.4.1/24
+  No backup designated router on this network
+  Multicast group memberships: <None>
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    No Hellos (Passive interface)
+  Neighbor Count is 0, Adjacent neighbor count is 0
+lo is up
+  ifindex 1, MTU 65536 bytes, BW 0 Mbit <UP,LOOPBACK,RUNNING>
+  Internet Address 4.4.4.4/32, Broadcast 4.4.4.4, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 4.4.4.4, Network Type LOOPBACK, Cost: 10
+  Transmit Delay is 1 sec, State Loopback, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: <None>
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in inactive
+  Neighbor Count is 0, Adjacent neighbor count is 0
+
+R4# show ip ospf
+! Cisco "show ip protocols" equivalent (part 1): router ID, ABR status, areas, SPF timers
+ OSPF Routing Process, Router ID: 4.4.4.4
+ Supports only single TOS (TOS0) routes
+ This implementation conforms to RFC2328
+ RFC1583Compatibility flag is disabled
+ OpaqueCapability flag is disabled
+ Initial SPF scheduling delay 0 millisec(s)
+ Minimum hold time between consecutive SPFs 50 millisec(s)
+ Maximum hold time between consecutive SPFs 5000 millisec(s)
+ Hold time multiplier is currently 1
+ SPF algorithm last executed 2m27s ago
+ Last SPF duration 104 usecs
+ SPF timer is inactive
+ LSA minimum interval 5000 msecs
+ LSA minimum arrival 1000 msecs
+ Write Multiplier set to 20 
+ Refresh timer 10 secs
+ Maximum multiple paths(ECMP) supported 64
+ Administrative distance 110
+ Number of external LSA 0. Checksum Sum 0x00000000
+ Number of opaque AS LSA 0. Checksum Sum 0x00000000
+ Number of areas attached to this router: 1
+ Area ID: 0.0.0.0 (Backbone)
+   Number of interfaces in this area: Total: 6, Active: 6
+   Number of fully adjacent neighbors in this area: 4
+   Area has no authentication
+   SPF algorithm executed 17 times
+   Number of LSA 21
+   Number of router LSA 5. Checksum Sum 0x00013f86
+   Number of network LSA 0. Checksum Sum 0x00000000
+   Number of summary LSA 16. Checksum Sum 0x0006872e
+   Number of ASBR summary LSA 0. Checksum Sum 0x00000000
+   Number of NSSA LSA 0. Checksum Sum 0x00000000
+   Number of opaque link LSA 0. Checksum Sum 0x00000000
+   Number of opaque area LSA 0. Checksum Sum 0x00000000
+
+R4# show running-config ospfd
+! Cisco "show ip protocols" equivalent (part 2): "Routing for Networks" = network ... area ... statements, passive interfaces
+Building configuration...
+
+Current configuration:
+!
+frr version 8.4_git
+frr defaults traditional
+hostname R4
+!
+interface eth0
+ description to-R1
+ ip ospf network point-to-point
+exit
+!
+interface eth1
+ description to-R7
+ ip ospf network point-to-point
+exit
+!
+interface eth2
+ description to-R5
+ ip ospf network point-to-point
+exit
+!
+interface eth3
+ description to-R6
+ ip ospf network point-to-point
+exit
+!
+interface eth4
+ description LAN4
+ ip ospf passive
+exit
+!
+router ospf
+ ospf router-id 4.4.4.4
+ network 4.4.4.4/32 area 0
+ network 10.0.0.0/30 area 0
+ network 10.0.0.4/30 area 0
+ network 10.0.0.8/30 area 0
+ network 10.0.0.12/30 area 0
+ network 192.168.4.0/24 area 0
+exit
+!
+end
+
+R4# show ip ospf database
+       OSPF Router with ID (4.4.4.4)
+
+                Router Link States (Area 0.0.0.0)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Link count
+1.1.1.1        1.1.1.1          168 0x80000006 0x44a7 3
+4.4.4.4        4.4.4.4          178 0x8000000b 0xbf44 10
+5.5.5.5        5.5.5.5          208 0x80000007 0x1492 6
+6.6.6.6        6.6.6.6          208 0x80000007 0x0c88 6
+7.7.7.7        7.7.7.7          153 0x80000006 0x1a81 3
+
+                Summary Link States (Area 0.0.0.0)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Route
+2.2.2.2        1.1.1.1          174 0x80000002 0x53f2 2.2.2.2/32
+3.3.3.3        1.1.1.1          175 0x80000001 0x271c 3.3.3.3/32
+8.8.8.8        7.7.7.7          236 0x80000001 0x8b8b 8.8.8.8/32
+9.9.9.9        7.7.7.7          236 0x80000001 0x5db5 9.9.9.9/32
+10.1.0.0       1.1.1.1          184 0x80000001 0x1136 10.1.0.0/30
+10.1.0.4       1.1.1.1          184 0x80000001 0xe85a 10.1.0.4/30
+10.1.0.8       1.1.1.1          175 0x80000001 0x2510 10.1.0.8/30
+10.2.0.0       7.7.7.7          250 0x80000001 0x50dd 10.2.0.0/30
+10.2.0.4       7.7.7.7          250 0x80000001 0x2802 10.2.0.4/30
+10.2.0.8       7.7.7.7          236 0x80000001 0x64b7 10.2.0.8/30
+192.168.1.0    1.1.1.1          184 0x80000001 0xf4ef 192.168.1.0/24
+192.168.2.0    1.1.1.1          174 0x80000002 0x4c8c 192.168.2.0/24
+192.168.3.0    1.1.1.1          175 0x80000001 0x4395 192.168.3.0/24
+192.168.7.0    7.7.7.7          250 0x80000001 0xfdc8 192.168.7.0/24
+192.168.8.0    7.7.7.7          236 0x80000001 0x5764 192.168.8.0/24
+192.168.9.0    7.7.7.7          236 0x80000001 0x4c6e 192.168.9.0/24
+
+
+========================= R5 =========================
+
+R5# show ip ospf neighbor
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+4.4.4.4           1 Full/-          4m00s             39.198s 10.0.0.9        eth0:10.0.0.10                       0     0     0
+6.6.6.6           1 Full/-          3m55s             39.859s 10.0.0.18       eth2:10.0.0.17                       0     0     0
+
+R5# show ip route ospf
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+O>* 1.1.1.1/32 [110/20] via 10.0.0.9, eth0, weight 1, 00:02:53
+O>* 2.2.2.2/32 [110/30] via 10.0.0.9, eth0, weight 1, 00:02:53
+O>* 3.3.3.3/32 [110/30] via 10.0.0.9, eth0, weight 1, 00:02:53
+O>* 4.4.4.4/32 [110/10] via 10.0.0.9, eth0, weight 1, 00:03:53
+O   5.5.5.5/32 [110/0] is directly connected, lo, weight 1, 00:04:12
+O>* 6.6.6.6/32 [110/10] via 10.0.0.18, eth2, weight 1, 00:03:48
+O>* 7.7.7.7/32 [110/20] via 10.0.0.9, eth0, weight 1, 00:03:53
+O>* 8.8.8.8/32 [110/30] via 10.0.0.9, eth0, weight 1, 00:03:53
+O>* 9.9.9.9/32 [110/30] via 10.0.0.9, eth0, weight 1, 00:03:53
+O>* 10.0.0.0/30 [110/20] via 10.0.0.9, eth0, weight 1, 00:03:53
+O>* 10.0.0.4/30 [110/20] via 10.0.0.9, eth0, weight 1, 00:03:53
+O   10.0.0.8/30 [110/10] is directly connected, eth0, weight 1, 00:04:12
+O>* 10.0.0.12/30 [110/20] via 10.0.0.9, eth0, weight 1, 00:02:59
+  *                       via 10.0.0.18, eth2, weight 1, 00:02:59
+O   10.0.0.16/30 [110/10] is directly connected, eth2, weight 1, 00:04:12
+O>* 10.1.0.0/30 [110/30] via 10.0.0.9, eth0, weight 1, 00:02:53
+O>* 10.1.0.4/30 [110/30] via 10.0.0.9, eth0, weight 1, 00:02:53
+O>* 10.1.0.8/30 [110/40] via 10.0.0.9, eth0, weight 1, 00:02:53
+O>* 10.2.0.0/30 [110/30] via 10.0.0.9, eth0, weight 1, 00:03:53
+O>* 10.2.0.4/30 [110/30] via 10.0.0.9, eth0, weight 1, 00:03:53
+O>* 10.2.0.8/30 [110/40] via 10.0.0.9, eth0, weight 1, 00:03:53
+O>* 192.168.1.0/24 [110/30] via 10.0.0.9, eth0, weight 1, 00:02:53
+O>* 192.168.2.0/24 [110/40] via 10.0.0.9, eth0, weight 1, 00:02:53
+O>* 192.168.3.0/24 [110/40] via 10.0.0.9, eth0, weight 1, 00:02:53
+O>* 192.168.4.0/24 [110/20] via 10.0.0.9, eth0, weight 1, 00:03:53
+O   192.168.5.0/24 [110/10] is directly connected, eth1, weight 1, 00:04:12
+O>* 192.168.6.0/24 [110/20] via 10.0.0.18, eth2, weight 1, 00:03:48
+O>* 192.168.7.0/24 [110/30] via 10.0.0.9, eth0, weight 1, 00:03:53
+O>* 192.168.8.0/24 [110/40] via 10.0.0.9, eth0, weight 1, 00:03:53
+O>* 192.168.9.0/24 [110/40] via 10.0.0.9, eth0, weight 1, 00:03:53
+
+R5# show interface brief
+! Cisco "show ip ospf interface brief" equivalent (part 1): interface / status / IP summary
+Interface       Status  VRF             Addresses
+---------       ------  ---             ---------
+eth0            up      default         10.0.0.10/30
+eth1            up      default         192.168.5.1/24
+eth2            up      default         10.0.0.17/30
+eth3            up      default         
+eth4            up      default         
+lo              up      default         5.5.5.5/32
+
+R5# show ip ospf interface
+! Cisco "show ip ospf interface brief" equivalent (part 2): OSPF area, cost, network type, state per interface
+eth0 is up
+  ifindex 41, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.0.0.10/30, Broadcast 10.0.0.11, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 5.5.5.5, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 2.669s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+eth1 is up
+  ifindex 42, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 192.168.5.1/24, Broadcast 192.168.5.255, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 5.5.5.5, Network Type BROADCAST, Cost: 10
+  Transmit Delay is 1 sec, State DR, Priority 1
+  Designated Router (ID) 5.5.5.5 Interface Address 192.168.5.1/24
+  No backup designated router on this network
+  Multicast group memberships: <None>
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    No Hellos (Passive interface)
+  Neighbor Count is 0, Adjacent neighbor count is 0
+eth2 is up
+  ifindex 43, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.0.0.17/30, Broadcast 10.0.0.19, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 5.5.5.5, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 2.669s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+lo is up
+  ifindex 1, MTU 65536 bytes, BW 0 Mbit <UP,LOOPBACK,RUNNING>
+  Internet Address 5.5.5.5/32, Broadcast 5.5.5.5, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 5.5.5.5, Network Type LOOPBACK, Cost: 10
+  Transmit Delay is 1 sec, State Loopback, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: <None>
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in inactive
+  Neighbor Count is 0, Adjacent neighbor count is 0
+
+R5# show ip ospf
+! Cisco "show ip protocols" equivalent (part 1): router ID, ABR status, areas, SPF timers
+ OSPF Routing Process, Router ID: 5.5.5.5
+ Supports only single TOS (TOS0) routes
+ This implementation conforms to RFC2328
+ RFC1583Compatibility flag is disabled
+ OpaqueCapability flag is disabled
+ Initial SPF scheduling delay 0 millisec(s)
+ Minimum hold time between consecutive SPFs 50 millisec(s)
+ Maximum hold time between consecutive SPFs 5000 millisec(s)
+ Hold time multiplier is currently 1
+ SPF algorithm last executed 2m44s ago
+ Last SPF duration 141 usecs
+ SPF timer is inactive
+ LSA minimum interval 5000 msecs
+ LSA minimum arrival 1000 msecs
+ Write Multiplier set to 20 
+ Refresh timer 10 secs
+ Maximum multiple paths(ECMP) supported 64
+ Administrative distance 110
+ Number of external LSA 0. Checksum Sum 0x00000000
+ Number of opaque AS LSA 0. Checksum Sum 0x00000000
+ Number of areas attached to this router: 1
+ Area ID: 0.0.0.0 (Backbone)
+   Number of interfaces in this area: Total: 4, Active: 4
+   Number of fully adjacent neighbors in this area: 2
+   Area has no authentication
+   SPF algorithm executed 15 times
+   Number of LSA 21
+   Number of router LSA 5. Checksum Sum 0x00013f86
+   Number of network LSA 0. Checksum Sum 0x00000000
+   Number of summary LSA 16. Checksum Sum 0x0006872e
+   Number of ASBR summary LSA 0. Checksum Sum 0x00000000
+   Number of NSSA LSA 0. Checksum Sum 0x00000000
+   Number of opaque link LSA 0. Checksum Sum 0x00000000
+   Number of opaque area LSA 0. Checksum Sum 0x00000000
+
+R5# show running-config ospfd
+! Cisco "show ip protocols" equivalent (part 2): "Routing for Networks" = network ... area ... statements, passive interfaces
+Building configuration...
+
+Current configuration:
+!
+frr version 8.4_git
+frr defaults traditional
+hostname R5
+!
+interface eth0
+ description to-R4
+ ip ospf network point-to-point
+exit
+!
+interface eth1
+ description LAN5
+ ip ospf passive
+exit
+!
+interface eth2
+ description to-R6
+ ip ospf network point-to-point
+exit
+!
+router ospf
+ ospf router-id 5.5.5.5
+ network 5.5.5.5/32 area 0
+ network 10.0.0.8/30 area 0
+ network 10.0.0.16/30 area 0
+ network 192.168.5.0/24 area 0
+exit
+!
+end
+
+R5# show ip ospf database
+       OSPF Router with ID (5.5.5.5)
+
+                Router Link States (Area 0.0.0.0)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Link count
+1.1.1.1        1.1.1.1          186 0x80000006 0x44a7 3
+4.4.4.4        4.4.4.4          196 0x8000000b 0xbf44 10
+5.5.5.5        5.5.5.5          224 0x80000007 0x1492 6
+6.6.6.6        6.6.6.6          225 0x80000007 0x0c88 6
+7.7.7.7        7.7.7.7          171 0x80000006 0x1a81 3
+
+                Summary Link States (Area 0.0.0.0)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Route
+2.2.2.2        1.1.1.1          192 0x80000002 0x53f2 2.2.2.2/32
+3.3.3.3        1.1.1.1          193 0x80000001 0x271c 3.3.3.3/32
+8.8.8.8        7.7.7.7          254 0x80000001 0x8b8b 8.8.8.8/32
+9.9.9.9        7.7.7.7          254 0x80000001 0x5db5 9.9.9.9/32
+10.1.0.0       1.1.1.1          202 0x80000001 0x1136 10.1.0.0/30
+10.1.0.4       1.1.1.1          202 0x80000001 0xe85a 10.1.0.4/30
+10.1.0.8       1.1.1.1          193 0x80000001 0x2510 10.1.0.8/30
+10.2.0.0       7.7.7.7          268 0x80000001 0x50dd 10.2.0.0/30
+10.2.0.4       7.7.7.7          268 0x80000001 0x2802 10.2.0.4/30
+10.2.0.8       7.7.7.7          254 0x80000001 0x64b7 10.2.0.8/30
+192.168.1.0    1.1.1.1          202 0x80000001 0xf4ef 192.168.1.0/24
+192.168.2.0    1.1.1.1          192 0x80000002 0x4c8c 192.168.2.0/24
+192.168.3.0    1.1.1.1          193 0x80000001 0x4395 192.168.3.0/24
+192.168.7.0    7.7.7.7          268 0x80000001 0xfdc8 192.168.7.0/24
+192.168.8.0    7.7.7.7          254 0x80000001 0x5764 192.168.8.0/24
+192.168.9.0    7.7.7.7          254 0x80000001 0x4c6e 192.168.9.0/24
+
+
+========================= R6 =========================
+
+R6# show ip ospf neighbor
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+4.4.4.4           1 Full/-          4m18s             31.977s 10.0.0.13       eth0:10.0.0.14                       0     0     0
+5.5.5.5           1 Full/-          4m12s             32.606s 10.0.0.17       eth2:10.0.0.18                       0     0     0
+
+R6# show ip route ospf
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+O>* 1.1.1.1/32 [110/20] via 10.0.0.13, eth0, weight 1, 00:03:11
+O>* 2.2.2.2/32 [110/30] via 10.0.0.13, eth0, weight 1, 00:03:11
+O>* 3.3.3.3/32 [110/30] via 10.0.0.13, eth0, weight 1, 00:03:11
+O>* 4.4.4.4/32 [110/10] via 10.0.0.13, eth0, weight 1, 00:04:11
+O>* 5.5.5.5/32 [110/10] via 10.0.0.17, eth2, weight 1, 00:04:06
+O   6.6.6.6/32 [110/0] is directly connected, lo, weight 1, 00:04:30
+O>* 7.7.7.7/32 [110/20] via 10.0.0.13, eth0, weight 1, 00:04:11
+O>* 8.8.8.8/32 [110/30] via 10.0.0.13, eth0, weight 1, 00:04:11
+O>* 9.9.9.9/32 [110/30] via 10.0.0.13, eth0, weight 1, 00:04:11
+O>* 10.0.0.0/30 [110/20] via 10.0.0.13, eth0, weight 1, 00:04:11
+O>* 10.0.0.4/30 [110/20] via 10.0.0.13, eth0, weight 1, 00:04:11
+O>* 10.0.0.8/30 [110/20] via 10.0.0.13, eth0, weight 1, 00:04:06
+  *                      via 10.0.0.17, eth2, weight 1, 00:04:06
+O   10.0.0.12/30 [110/10] is directly connected, eth0, weight 1, 00:04:30
+O   10.0.0.16/30 [110/10] is directly connected, eth2, weight 1, 00:04:30
+O>* 10.1.0.0/30 [110/30] via 10.0.0.13, eth0, weight 1, 00:03:11
+O>* 10.1.0.4/30 [110/30] via 10.0.0.13, eth0, weight 1, 00:03:11
+O>* 10.1.0.8/30 [110/40] via 10.0.0.13, eth0, weight 1, 00:03:11
+O>* 10.2.0.0/30 [110/30] via 10.0.0.13, eth0, weight 1, 00:04:11
+O>* 10.2.0.4/30 [110/30] via 10.0.0.13, eth0, weight 1, 00:04:11
+O>* 10.2.0.8/30 [110/40] via 10.0.0.13, eth0, weight 1, 00:04:11
+O>* 192.168.1.0/24 [110/30] via 10.0.0.13, eth0, weight 1, 00:03:11
+O>* 192.168.2.0/24 [110/40] via 10.0.0.13, eth0, weight 1, 00:03:11
+O>* 192.168.3.0/24 [110/40] via 10.0.0.13, eth0, weight 1, 00:03:11
+O>* 192.168.4.0/24 [110/20] via 10.0.0.13, eth0, weight 1, 00:04:11
+O>* 192.168.5.0/24 [110/20] via 10.0.0.17, eth2, weight 1, 00:04:06
+O   192.168.6.0/24 [110/10] is directly connected, eth1, weight 1, 00:04:30
+O>* 192.168.7.0/24 [110/30] via 10.0.0.13, eth0, weight 1, 00:04:11
+O>* 192.168.8.0/24 [110/40] via 10.0.0.13, eth0, weight 1, 00:04:11
+O>* 192.168.9.0/24 [110/40] via 10.0.0.13, eth0, weight 1, 00:04:11
+
+R6# show interface brief
+! Cisco "show ip ospf interface brief" equivalent (part 1): interface / status / IP summary
+Interface       Status  VRF             Addresses
+---------       ------  ---             ---------
+eth0            up      default         10.0.0.14/30
+eth1            up      default         192.168.6.1/24
+eth2            up      default         10.0.0.18/30
+eth3            up      default         
+eth4            up      default         
+lo              up      default         6.6.6.6/32
+
+R6# show ip ospf interface
+! Cisco "show ip ospf interface brief" equivalent (part 2): OSPF area, cost, network type, state per interface
+eth0 is up
+  ifindex 45, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.0.0.14/30, Broadcast 10.0.0.15, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 6.6.6.6, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 5.114s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+eth1 is up
+  ifindex 47, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 192.168.6.1/24, Broadcast 192.168.6.255, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 6.6.6.6, Network Type BROADCAST, Cost: 10
+  Transmit Delay is 1 sec, State DR, Priority 1
+  Designated Router (ID) 6.6.6.6 Interface Address 192.168.6.1/24
+  No backup designated router on this network
+  Multicast group memberships: <None>
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    No Hellos (Passive interface)
+  Neighbor Count is 0, Adjacent neighbor count is 0
+eth2 is up
+  ifindex 48, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.0.0.18/30, Broadcast 10.0.0.19, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 6.6.6.6, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 5.115s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+lo is up
+  ifindex 1, MTU 65536 bytes, BW 0 Mbit <UP,LOOPBACK,RUNNING>
+  Internet Address 6.6.6.6/32, Broadcast 6.6.6.6, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 6.6.6.6, Network Type LOOPBACK, Cost: 10
+  Transmit Delay is 1 sec, State Loopback, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: <None>
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in inactive
+  Neighbor Count is 0, Adjacent neighbor count is 0
+
+R6# show ip ospf
+! Cisco "show ip protocols" equivalent (part 1): router ID, ABR status, areas, SPF timers
+ OSPF Routing Process, Router ID: 6.6.6.6
+ Supports only single TOS (TOS0) routes
+ This implementation conforms to RFC2328
+ RFC1583Compatibility flag is disabled
+ OpaqueCapability flag is disabled
+ Initial SPF scheduling delay 0 millisec(s)
+ Minimum hold time between consecutive SPFs 50 millisec(s)
+ Maximum hold time between consecutive SPFs 5000 millisec(s)
+ Hold time multiplier is currently 1
+ SPF algorithm last executed 3m02s ago
+ Last SPF duration 321 usecs
+ SPF timer is inactive
+ LSA minimum interval 5000 msecs
+ LSA minimum arrival 1000 msecs
+ Write Multiplier set to 20 
+ Refresh timer 10 secs
+ Maximum multiple paths(ECMP) supported 64
+ Administrative distance 110
+ Number of external LSA 0. Checksum Sum 0x00000000
+ Number of opaque AS LSA 0. Checksum Sum 0x00000000
+ Number of areas attached to this router: 1
+ Area ID: 0.0.0.0 (Backbone)
+   Number of interfaces in this area: Total: 4, Active: 4
+   Number of fully adjacent neighbors in this area: 2
+   Area has no authentication
+   SPF algorithm executed 15 times
+   Number of LSA 21
+   Number of router LSA 5. Checksum Sum 0x00013f86
+   Number of network LSA 0. Checksum Sum 0x00000000
+   Number of summary LSA 16. Checksum Sum 0x0006872e
+   Number of ASBR summary LSA 0. Checksum Sum 0x00000000
+   Number of NSSA LSA 0. Checksum Sum 0x00000000
+   Number of opaque link LSA 0. Checksum Sum 0x00000000
+   Number of opaque area LSA 0. Checksum Sum 0x00000000
+
+R6# show running-config ospfd
+! Cisco "show ip protocols" equivalent (part 2): "Routing for Networks" = network ... area ... statements, passive interfaces
+Building configuration...
+
+Current configuration:
+!
+frr version 8.4_git
+frr defaults traditional
+hostname R6
+!
+interface eth0
+ description to-R4
+ ip ospf network point-to-point
+exit
+!
+interface eth1
+ description LAN6
+ ip ospf passive
+exit
+!
+interface eth2
+ description to-R5
+ ip ospf network point-to-point
+exit
+!
+router ospf
+ ospf router-id 6.6.6.6
+ network 6.6.6.6/32 area 0
+ network 10.0.0.12/30 area 0
+ network 10.0.0.16/30 area 0
+ network 192.168.6.0/24 area 0
+exit
+!
+end
+
+R6# show ip ospf database
+       OSPF Router with ID (6.6.6.6)
+
+                Router Link States (Area 0.0.0.0)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Link count
+1.1.1.1        1.1.1.1          204 0x80000006 0x44a7 3
+4.4.4.4        4.4.4.4          214 0x8000000b 0xbf44 10
+5.5.5.5        5.5.5.5          243 0x80000007 0x1492 6
+6.6.6.6        6.6.6.6          242 0x80000007 0x0c88 6
+7.7.7.7        7.7.7.7          189 0x80000006 0x1a81 3
+
+                Summary Link States (Area 0.0.0.0)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Route
+2.2.2.2        1.1.1.1          210 0x80000002 0x53f2 2.2.2.2/32
+3.3.3.3        1.1.1.1          211 0x80000001 0x271c 3.3.3.3/32
+8.8.8.8        7.7.7.7          272 0x80000001 0x8b8b 8.8.8.8/32
+9.9.9.9        7.7.7.7          272 0x80000001 0x5db5 9.9.9.9/32
+10.1.0.0       1.1.1.1          220 0x80000001 0x1136 10.1.0.0/30
+10.1.0.4       1.1.1.1          220 0x80000001 0xe85a 10.1.0.4/30
+10.1.0.8       1.1.1.1          211 0x80000001 0x2510 10.1.0.8/30
+10.2.0.0       7.7.7.7          286 0x80000001 0x50dd 10.2.0.0/30
+10.2.0.4       7.7.7.7          286 0x80000001 0x2802 10.2.0.4/30
+10.2.0.8       7.7.7.7          272 0x80000001 0x64b7 10.2.0.8/30
+192.168.1.0    1.1.1.1          220 0x80000001 0xf4ef 192.168.1.0/24
+192.168.2.0    1.1.1.1          210 0x80000002 0x4c8c 192.168.2.0/24
+192.168.3.0    1.1.1.1          211 0x80000001 0x4395 192.168.3.0/24
+192.168.7.0    7.7.7.7          286 0x80000001 0xfdc8 192.168.7.0/24
+192.168.8.0    7.7.7.7          272 0x80000001 0x5764 192.168.8.0/24
+192.168.9.0    7.7.7.7          272 0x80000001 0x4c6e 192.168.9.0/24
+
+
+========================= R7 =========================
+
+R7# show ip ospf neighbor
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+4.4.4.4           1 Full/-          4m37s             34.329s 10.0.0.5        eth0:10.0.0.6                        0     0     0
+8.8.8.8           1 Full/-          4m37s             32.206s 10.2.0.2        eth1:10.2.0.1                        0     0     0
+9.9.9.9           1 Full/-          4m37s             32.190s 10.2.0.6        eth2:10.2.0.5                        0     0     0
+
+R7# show ip route ospf
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+O>* 1.1.1.1/32 [110/20] via 10.0.0.5, eth0, weight 1, 00:03:28
+O>* 2.2.2.2/32 [110/30] via 10.0.0.5, eth0, weight 1, 00:03:28
+O>* 3.3.3.3/32 [110/30] via 10.0.0.5, eth0, weight 1, 00:03:28
+O>* 4.4.4.4/32 [110/10] via 10.0.0.5, eth0, weight 1, 00:04:38
+O>* 5.5.5.5/32 [110/20] via 10.0.0.5, eth0, weight 1, 00:04:32
+O>* 6.6.6.6/32 [110/20] via 10.0.0.5, eth0, weight 1, 00:04:30
+O   7.7.7.7/32 [110/0] is directly connected, lo, weight 1, 00:04:50
+O>* 8.8.8.8/32 [110/10] via 10.2.0.2, eth1, weight 1, 00:04:35
+O>* 9.9.9.9/32 [110/10] via 10.2.0.6, eth2, weight 1, 00:04:35
+O>* 10.0.0.0/30 [110/20] via 10.0.0.5, eth0, weight 1, 00:04:38
+O   10.0.0.4/30 [110/10] is directly connected, eth0, weight 1, 00:04:50
+O>* 10.0.0.8/30 [110/20] via 10.0.0.5, eth0, weight 1, 00:04:38
+O>* 10.0.0.12/30 [110/20] via 10.0.0.5, eth0, weight 1, 00:04:38
+O>* 10.0.0.16/30 [110/30] via 10.0.0.5, eth0, weight 1, 00:04:32
+O>* 10.1.0.0/30 [110/30] via 10.0.0.5, eth0, weight 1, 00:03:28
+O>* 10.1.0.4/30 [110/30] via 10.0.0.5, eth0, weight 1, 00:03:28
+O>* 10.1.0.8/30 [110/40] via 10.0.0.5, eth0, weight 1, 00:03:28
+O   10.2.0.0/30 [110/10] is directly connected, eth1, weight 1, 00:04:50
+O   10.2.0.4/30 [110/10] is directly connected, eth2, weight 1, 00:04:50
+O>* 10.2.0.8/30 [110/20] via 10.2.0.2, eth1, weight 1, 00:04:30
+  *                      via 10.2.0.6, eth2, weight 1, 00:04:30
+O>* 192.168.1.0/24 [110/30] via 10.0.0.5, eth0, weight 1, 00:03:28
+O>* 192.168.2.0/24 [110/40] via 10.0.0.5, eth0, weight 1, 00:03:28
+O>* 192.168.3.0/24 [110/40] via 10.0.0.5, eth0, weight 1, 00:03:28
+O>* 192.168.4.0/24 [110/20] via 10.0.0.5, eth0, weight 1, 00:04:38
+O>* 192.168.5.0/24 [110/30] via 10.0.0.5, eth0, weight 1, 00:04:32
+O>* 192.168.6.0/24 [110/30] via 10.0.0.5, eth0, weight 1, 00:04:30
+O   192.168.7.0/24 [110/10] is directly connected, eth3, weight 1, 00:04:50
+O>* 192.168.8.0/24 [110/20] via 10.2.0.2, eth1, weight 1, 00:04:35
+O>* 192.168.9.0/24 [110/20] via 10.2.0.6, eth2, weight 1, 00:04:35
+
+R7# show interface brief
+! Cisco "show ip ospf interface brief" equivalent (part 1): interface / status / IP summary
+Interface       Status  VRF             Addresses
+---------       ------  ---             ---------
+eth0            up      default         10.0.0.6/30
+eth1            up      default         10.2.0.1/30
+eth2            up      default         10.2.0.5/30
+eth3            up      default         192.168.7.1/24
+eth4            up      default         
+lo              up      default         7.7.7.7/32
+
+R7# show ip ospf interface
+! Cisco "show ip ospf interface brief" equivalent (part 2): OSPF area, cost, network type, state per interface
+eth0 is up
+  ifindex 8, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.0.0.6/30, Broadcast 10.0.0.7, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 7.7.7.7, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 4.519s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+eth1 is up
+  ifindex 11, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.2.0.1/30, Broadcast 10.2.0.3, Area 0.0.0.2
+  MTU mismatch detection: enabled
+  Router ID 7.7.7.7, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 4.519s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+eth2 is up
+  ifindex 14, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.2.0.5/30, Broadcast 10.2.0.7, Area 0.0.0.2
+  MTU mismatch detection: enabled
+  Router ID 7.7.7.7, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 4.519s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+eth3 is up
+  ifindex 17, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 192.168.7.1/24, Broadcast 192.168.7.255, Area 0.0.0.2
+  MTU mismatch detection: enabled
+  Router ID 7.7.7.7, Network Type BROADCAST, Cost: 10
+  Transmit Delay is 1 sec, State DR, Priority 1
+  Designated Router (ID) 7.7.7.7 Interface Address 192.168.7.1/24
+  No backup designated router on this network
+  Multicast group memberships: <None>
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    No Hellos (Passive interface)
+  Neighbor Count is 0, Adjacent neighbor count is 0
+lo is up
+  ifindex 1, MTU 65536 bytes, BW 0 Mbit <UP,LOOPBACK,RUNNING>
+  Internet Address 7.7.7.7/32, Broadcast 7.7.7.7, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 7.7.7.7, Network Type LOOPBACK, Cost: 10
+  Transmit Delay is 1 sec, State Loopback, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: <None>
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in inactive
+  Neighbor Count is 0, Adjacent neighbor count is 0
+
+R7# show ip ospf
+! Cisco "show ip protocols" equivalent (part 1): router ID, ABR status, areas, SPF timers
+ OSPF Routing Process, Router ID: 7.7.7.7
+ Supports only single TOS (TOS0) routes
+ This implementation conforms to RFC2328
+ RFC1583Compatibility flag is disabled
+ OpaqueCapability flag is disabled
+ Initial SPF scheduling delay 0 millisec(s)
+ Minimum hold time between consecutive SPFs 50 millisec(s)
+ Maximum hold time between consecutive SPFs 5000 millisec(s)
+ Hold time multiplier is currently 1
+ SPF algorithm last executed 3m19s ago
+ Last SPF duration 123 usecs
+ SPF timer is inactive
+ LSA minimum interval 5000 msecs
+ LSA minimum arrival 1000 msecs
+ Write Multiplier set to 20 
+ Refresh timer 10 secs
+ Maximum multiple paths(ECMP) supported 64
+ Administrative distance 110
+ This router is an ABR, ABR type is: Alternative Cisco
+ Number of external LSA 0. Checksum Sum 0x00000000
+ Number of opaque AS LSA 0. Checksum Sum 0x00000000
+ Number of areas attached to this router: 2
+ Area ID: 0.0.0.0 (Backbone)
+   Number of interfaces in this area: Total: 2, Active: 2
+   Number of fully adjacent neighbors in this area: 1
+   Area has no authentication
+   SPF algorithm executed 19 times
+   Number of LSA 21
+   Number of router LSA 5. Checksum Sum 0x00013f86
+   Number of network LSA 0. Checksum Sum 0x00000000
+   Number of summary LSA 16. Checksum Sum 0x0006872e
+   Number of ASBR summary LSA 0. Checksum Sum 0x00000000
+   Number of NSSA LSA 0. Checksum Sum 0x00000000
+   Number of opaque link LSA 0. Checksum Sum 0x00000000
+   Number of opaque area LSA 0. Checksum Sum 0x00000000
+
+ Area ID: 0.0.0.2
+   Shortcutting mode: Default, S-bit consensus: no
+   Number of interfaces in this area: Total: 3, Active: 3
+   Number of fully adjacent neighbors in this area: 2
+   Area has no authentication
+   Number of full virtual adjacencies going through this area: 0
+   SPF algorithm executed 18 times
+   Number of LSA 24
+   Number of router LSA 3. Checksum Sum 0x0001fbac
+   Number of network LSA 0. Checksum Sum 0x00000000
+   Number of summary LSA 21. Checksum Sum 0x0008fbde
+   Number of ASBR summary LSA 0. Checksum Sum 0x00000000
+   Number of NSSA LSA 0. Checksum Sum 0x00000000
+   Number of opaque link LSA 0. Checksum Sum 0x00000000
+   Number of opaque area LSA 0. Checksum Sum 0x00000000
+
+R7# show running-config ospfd
+! Cisco "show ip protocols" equivalent (part 2): "Routing for Networks" = network ... area ... statements, passive interfaces
+Building configuration...
+
+Current configuration:
+!
+frr version 8.4_git
+frr defaults traditional
+hostname R7
+!
+interface eth0
+ description to-R4 (area 0)
+ ip ospf network point-to-point
+exit
+!
+interface eth1
+ description to-R8 (area 2)
+ ip ospf network point-to-point
+exit
+!
+interface eth2
+ description to-R9 (area 2)
+ ip ospf network point-to-point
+exit
+!
+interface eth3
+ description LAN7
+ ip ospf passive
+exit
+!
+router ospf
+ ospf router-id 7.7.7.7
+ network 7.7.7.7/32 area 0
+ network 10.0.0.4/30 area 0
+ network 10.2.0.0/30 area 2
+ network 10.2.0.4/30 area 2
+ network 192.168.7.0/24 area 2
+exit
+!
+end
+
+R7# show ip ospf database
+       OSPF Router with ID (7.7.7.7)
+
+                Router Link States (Area 0.0.0.0)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Link count
+1.1.1.1        1.1.1.1          221 0x80000006 0x44a7 3
+4.4.4.4        4.4.4.4          231 0x8000000b 0xbf44 10
+5.5.5.5        5.5.5.5          262 0x80000007 0x1492 6
+6.6.6.6        6.6.6.6          262 0x80000007 0x0c88 6
+7.7.7.7        7.7.7.7          204 0x80000006 0x1a81 3
+
+                Summary Link States (Area 0.0.0.0)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Route
+2.2.2.2        1.1.1.1          227 0x80000002 0x53f2 2.2.2.2/32
+3.3.3.3        1.1.1.1          228 0x80000001 0x271c 3.3.3.3/32
+8.8.8.8        7.7.7.7          287 0x80000001 0x8b8b 8.8.8.8/32
+9.9.9.9        7.7.7.7          287 0x80000001 0x5db5 9.9.9.9/32
+10.1.0.0       1.1.1.1          237 0x80000001 0x1136 10.1.0.0/30
+10.1.0.4       1.1.1.1          237 0x80000001 0xe85a 10.1.0.4/30
+10.1.0.8       1.1.1.1          228 0x80000001 0x2510 10.1.0.8/30
+10.2.0.0       7.7.7.7          302 0x80000001 0x50dd 10.2.0.0/30
+10.2.0.4       7.7.7.7          302 0x80000001 0x2802 10.2.0.4/30
+10.2.0.8       7.7.7.7          287 0x80000001 0x64b7 10.2.0.8/30
+192.168.1.0    1.1.1.1          237 0x80000001 0xf4ef 192.168.1.0/24
+192.168.2.0    1.1.1.1          227 0x80000002 0x4c8c 192.168.2.0/24
+192.168.3.0    1.1.1.1          228 0x80000001 0x4395 192.168.3.0/24
+192.168.7.0    7.7.7.7          302 0x80000001 0xfdc8 192.168.7.0/24
+192.168.8.0    7.7.7.7          287 0x80000001 0x5764 192.168.8.0/24
+192.168.9.0    7.7.7.7          287 0x80000001 0x4c6e 192.168.9.0/24
+
+                Router Link States (Area 0.0.0.2)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Link count
+7.7.7.7        7.7.7.7          263 0x80000007 0x5666 5
+8.8.8.8        8.8.8.8          263 0x80000007 0xd6a8 6
+9.9.9.9        9.9.9.9          263 0x80000007 0xce9e 6
+
+                Summary Link States (Area 0.0.0.2)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Route
+1.1.1.1        7.7.7.7          220 0x80000001 0x33f5 1.1.1.1/32
+2.2.2.2        7.7.7.7          220 0x80000001 0x69b1 2.2.2.2/32
+3.3.3.3        7.7.7.7          220 0x80000001 0x3bdb 3.3.3.3/32
+4.4.4.4        7.7.7.7          290 0x80000001 0x44e2 4.4.4.4/32
+5.5.5.5        7.7.7.7          285 0x80000001 0x7a9e 5.5.5.5/32
+6.6.6.6        7.7.7.7          283 0x80000001 0x4cc8 6.6.6.6/32
+7.7.7.7        7.7.7.7          302 0x80000001 0x55cf 7.7.7.7/32
+10.0.0.0       7.7.7.7          290 0x80000001 0xcc59 10.0.0.0/30
+10.0.0.4       7.7.7.7          302 0x80000001 0x40eb 10.0.0.4/30
+10.0.0.8       7.7.7.7          290 0x80000001 0x7ca1 10.0.0.8/30
+10.0.0.12      7.7.7.7          290 0x80000001 0x54c5 10.0.0.12/30
+10.0.0.16      7.7.7.7          285 0x80000001 0x907b 10.0.0.16/30
+10.1.0.0       7.7.7.7          220 0x80000001 0x25f5 10.1.0.0/30
+10.1.0.4       7.7.7.7          220 0x80000001 0xfc1a 10.1.0.4/30
+10.1.0.8       7.7.7.7          220 0x80000001 0x39cf 10.1.0.8/30
+192.168.1.0    7.7.7.7          220 0x80000001 0x09af 192.168.1.0/24
+192.168.2.0    7.7.7.7          220 0x80000001 0x624b 192.168.2.0/24
+192.168.3.0    7.7.7.7          220 0x80000001 0x5755 192.168.3.0/24
+192.168.4.0    7.7.7.7          290 0x80000001 0x833c 192.168.4.0/24
+192.168.5.0    7.7.7.7          285 0x80000001 0xdcd7 192.168.5.0/24
+192.168.6.0    7.7.7.7          283 0x80000001 0xd1e1 192.168.6.0/24
+
+
+========================= R8 =========================
+
+R8# show ip ospf neighbor
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+7.7.7.7           1 Full/-          4m55s             34.469s 10.2.0.1        eth0:10.2.0.2                        0     0     0
+9.9.9.9           1 Full/-          4m50s             34.525s 10.2.0.10       eth2:10.2.0.9                        0     0     0
+
+R8# show ip route ospf
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+O>* 1.1.1.1/32 [110/30] via 10.2.0.1, eth0, weight 1, 00:03:46
+O>* 2.2.2.2/32 [110/40] via 10.2.0.1, eth0, weight 1, 00:03:46
+O>* 3.3.3.3/32 [110/40] via 10.2.0.1, eth0, weight 1, 00:03:46
+O>* 4.4.4.4/32 [110/20] via 10.2.0.1, eth0, weight 1, 00:04:48
+O>* 5.5.5.5/32 [110/30] via 10.2.0.1, eth0, weight 1, 00:04:48
+O>* 6.6.6.6/32 [110/30] via 10.2.0.1, eth0, weight 1, 00:04:48
+O>* 7.7.7.7/32 [110/10] via 10.2.0.1, eth0, weight 1, 00:04:48
+O   8.8.8.8/32 [110/0] is directly connected, lo, weight 1, 00:05:08
+O>* 9.9.9.9/32 [110/10] via 10.2.0.10, eth2, weight 1, 00:04:43
+O>* 10.0.0.0/30 [110/30] via 10.2.0.1, eth0, weight 1, 00:04:48
+O>* 10.0.0.4/30 [110/20] via 10.2.0.1, eth0, weight 1, 00:04:48
+O>* 10.0.0.8/30 [110/30] via 10.2.0.1, eth0, weight 1, 00:04:48
+O>* 10.0.0.12/30 [110/30] via 10.2.0.1, eth0, weight 1, 00:04:48
+O>* 10.0.0.16/30 [110/40] via 10.2.0.1, eth0, weight 1, 00:04:48
+O>* 10.1.0.0/30 [110/40] via 10.2.0.1, eth0, weight 1, 00:03:46
+O>* 10.1.0.4/30 [110/40] via 10.2.0.1, eth0, weight 1, 00:03:46
+O>* 10.1.0.8/30 [110/50] via 10.2.0.1, eth0, weight 1, 00:03:46
+O   10.2.0.0/30 [110/10] is directly connected, eth0, weight 1, 00:05:08
+O>* 10.2.0.4/30 [110/20] via 10.2.0.1, eth0, weight 1, 00:02:38
+  *                      via 10.2.0.10, eth2, weight 1, 00:02:38
+O   10.2.0.8/30 [110/10] is directly connected, eth2, weight 1, 00:05:08
+O>* 192.168.1.0/24 [110/40] via 10.2.0.1, eth0, weight 1, 00:03:46
+O>* 192.168.2.0/24 [110/50] via 10.2.0.1, eth0, weight 1, 00:03:46
+O>* 192.168.3.0/24 [110/50] via 10.2.0.1, eth0, weight 1, 00:03:46
+O>* 192.168.4.0/24 [110/30] via 10.2.0.1, eth0, weight 1, 00:04:48
+O>* 192.168.5.0/24 [110/40] via 10.2.0.1, eth0, weight 1, 00:04:48
+O>* 192.168.6.0/24 [110/40] via 10.2.0.1, eth0, weight 1, 00:04:48
+O>* 192.168.7.0/24 [110/20] via 10.2.0.1, eth0, weight 1, 00:04:48
+O   192.168.8.0/24 [110/10] is directly connected, eth1, weight 1, 00:05:08
+O>* 192.168.9.0/24 [110/20] via 10.2.0.10, eth2, weight 1, 00:04:43
+
+R8# show interface brief
+! Cisco "show ip ospf interface brief" equivalent (part 1): interface / status / IP summary
+Interface       Status  VRF             Addresses
+---------       ------  ---             ---------
+eth0            up      default         10.2.0.2/30
+eth1            up      default         192.168.8.1/24
+eth2            up      default         10.2.0.9/30
+eth3            up      default         
+eth4            up      default         
+lo              up      default         8.8.8.8/32
+
+R8# show ip ospf interface
+! Cisco "show ip ospf interface brief" equivalent (part 2): OSPF area, cost, network type, state per interface
+eth0 is up
+  ifindex 7, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.2.0.2/30, Broadcast 10.2.0.3, Area 0.0.0.2
+  MTU mismatch detection: enabled
+  Router ID 8.8.8.8, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 7.358s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+eth1 is up
+  ifindex 10, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 192.168.8.1/24, Broadcast 192.168.8.255, Area 0.0.0.2
+  MTU mismatch detection: enabled
+  Router ID 8.8.8.8, Network Type BROADCAST, Cost: 10
+  Transmit Delay is 1 sec, State DR, Priority 1
+  Designated Router (ID) 8.8.8.8 Interface Address 192.168.8.1/24
+  No backup designated router on this network
+  Multicast group memberships: <None>
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    No Hellos (Passive interface)
+  Neighbor Count is 0, Adjacent neighbor count is 0
+eth2 is up
+  ifindex 13, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.2.0.9/30, Broadcast 10.2.0.11, Area 0.0.0.2
+  MTU mismatch detection: enabled
+  Router ID 8.8.8.8, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 7.357s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+lo is up
+  ifindex 1, MTU 65536 bytes, BW 0 Mbit <UP,LOOPBACK,RUNNING>
+  Internet Address 8.8.8.8/32, Broadcast 8.8.8.8, Area 0.0.0.2
+  MTU mismatch detection: enabled
+  Router ID 8.8.8.8, Network Type LOOPBACK, Cost: 10
+  Transmit Delay is 1 sec, State Loopback, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: <None>
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in inactive
+  Neighbor Count is 0, Adjacent neighbor count is 0
+
+R8# show ip ospf
+! Cisco "show ip protocols" equivalent (part 1): router ID, ABR status, areas, SPF timers
+ OSPF Routing Process, Router ID: 8.8.8.8
+ Supports only single TOS (TOS0) routes
+ This implementation conforms to RFC2328
+ RFC1583Compatibility flag is disabled
+ OpaqueCapability flag is disabled
+ Initial SPF scheduling delay 0 millisec(s)
+ Minimum hold time between consecutive SPFs 50 millisec(s)
+ Maximum hold time between consecutive SPFs 5000 millisec(s)
+ Hold time multiplier is currently 1
+ SPF algorithm last executed 2m45s ago
+ Last SPF duration 145 usecs
+ SPF timer is inactive
+ LSA minimum interval 5000 msecs
+ LSA minimum arrival 1000 msecs
+ Write Multiplier set to 20 
+ Refresh timer 10 secs
+ Maximum multiple paths(ECMP) supported 64
+ Administrative distance 110
+ Number of external LSA 0. Checksum Sum 0x00000000
+ Number of opaque AS LSA 0. Checksum Sum 0x00000000
+ Number of areas attached to this router: 1
+ Area ID: 0.0.0.2
+   Shortcutting mode: Default, S-bit consensus: no
+   Number of interfaces in this area: Total: 4, Active: 4
+   Number of fully adjacent neighbors in this area: 2
+   Area has no authentication
+   Number of full virtual adjacencies going through this area: 0
+   SPF algorithm executed 14 times
+   Number of LSA 24
+   Number of router LSA 3. Checksum Sum 0x0001fbac
+   Number of network LSA 0. Checksum Sum 0x00000000
+   Number of summary LSA 21. Checksum Sum 0x0008fbde
+   Number of ASBR summary LSA 0. Checksum Sum 0x00000000
+   Number of NSSA LSA 0. Checksum Sum 0x00000000
+   Number of opaque link LSA 0. Checksum Sum 0x00000000
+   Number of opaque area LSA 0. Checksum Sum 0x00000000
+
+R8# show running-config ospfd
+! Cisco "show ip protocols" equivalent (part 2): "Routing for Networks" = network ... area ... statements, passive interfaces
+Building configuration...
+
+Current configuration:
+!
+frr version 8.4_git
+frr defaults traditional
+hostname R8
+!
+interface eth0
+ description to-R7
+ ip ospf network point-to-point
+exit
+!
+interface eth1
+ description LAN8
+ ip ospf passive
+exit
+!
+interface eth2
+ description to-R9
+ ip ospf network point-to-point
+exit
+!
+router ospf
+ ospf router-id 8.8.8.8
+ network 8.8.8.8/32 area 2
+ network 10.2.0.0/30 area 2
+ network 10.2.0.8/30 area 2
+ network 192.168.8.0/24 area 2
+exit
+!
+end
+
+R8# show ip ospf database
+       OSPF Router with ID (8.8.8.8)
+
+                Router Link States (Area 0.0.0.2)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Link count
+7.7.7.7        7.7.7.7          281 0x80000007 0x5666 5
+8.8.8.8        8.8.8.8          280 0x80000007 0xd6a8 6
+9.9.9.9        9.9.9.9          281 0x80000007 0xce9e 6
+
+                Summary Link States (Area 0.0.0.2)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Route
+1.1.1.1        7.7.7.7          239 0x80000001 0x33f5 1.1.1.1/32
+2.2.2.2        7.7.7.7          239 0x80000001 0x69b1 2.2.2.2/32
+3.3.3.3        7.7.7.7          239 0x80000001 0x3bdb 3.3.3.3/32
+4.4.4.4        7.7.7.7          309 0x80000001 0x44e2 4.4.4.4/32
+5.5.5.5        7.7.7.7          303 0x80000001 0x7a9e 5.5.5.5/32
+6.6.6.6        7.7.7.7          301 0x80000001 0x4cc8 6.6.6.6/32
+7.7.7.7        7.7.7.7          320 0x80000001 0x55cf 7.7.7.7/32
+10.0.0.0       7.7.7.7          309 0x80000001 0xcc59 10.0.0.0/30
+10.0.0.4       7.7.7.7          320 0x80000001 0x40eb 10.0.0.4/30
+10.0.0.8       7.7.7.7          309 0x80000001 0x7ca1 10.0.0.8/30
+10.0.0.12      7.7.7.7          309 0x80000001 0x54c5 10.0.0.12/30
+10.0.0.16      7.7.7.7          303 0x80000001 0x907b 10.0.0.16/30
+10.1.0.0       7.7.7.7          239 0x80000001 0x25f5 10.1.0.0/30
+10.1.0.4       7.7.7.7          239 0x80000001 0xfc1a 10.1.0.4/30
+10.1.0.8       7.7.7.7          239 0x80000001 0x39cf 10.1.0.8/30
+192.168.1.0    7.7.7.7          239 0x80000001 0x09af 192.168.1.0/24
+192.168.2.0    7.7.7.7          239 0x80000001 0x624b 192.168.2.0/24
+192.168.3.0    7.7.7.7          239 0x80000001 0x5755 192.168.3.0/24
+192.168.4.0    7.7.7.7          309 0x80000001 0x833c 192.168.4.0/24
+192.168.5.0    7.7.7.7          303 0x80000001 0xdcd7 192.168.5.0/24
+192.168.6.0    7.7.7.7          301 0x80000001 0xd1e1 192.168.6.0/24
+
+
+========================= R9 =========================
+
+R9# show ip ospf neighbor
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+7.7.7.7           1 Full/-          5m12s             37.304s 10.2.0.5        eth0:10.2.0.6                        0     0     0
+8.8.8.8           1 Full/-          5m07s             37.375s 10.2.0.9        eth2:10.2.0.10                       0     0     0
+
+R9# show ip route ospf
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+O>* 1.1.1.1/32 [110/30] via 10.2.0.5, eth0, weight 1, 00:04:03
+O>* 2.2.2.2/32 [110/40] via 10.2.0.5, eth0, weight 1, 00:04:03
+O>* 3.3.3.3/32 [110/40] via 10.2.0.5, eth0, weight 1, 00:04:03
+O>* 4.4.4.4/32 [110/20] via 10.2.0.5, eth0, weight 1, 00:05:05
+O>* 5.5.5.5/32 [110/30] via 10.2.0.5, eth0, weight 1, 00:05:05
+O>* 6.6.6.6/32 [110/30] via 10.2.0.5, eth0, weight 1, 00:05:05
+O>* 7.7.7.7/32 [110/10] via 10.2.0.5, eth0, weight 1, 00:05:05
+O>* 8.8.8.8/32 [110/10] via 10.2.0.9, eth2, weight 1, 00:05:00
+O   9.9.9.9/32 [110/0] is directly connected, lo, weight 1, 00:05:25
+O>* 10.0.0.0/30 [110/30] via 10.2.0.5, eth0, weight 1, 00:05:05
+O>* 10.0.0.4/30 [110/20] via 10.2.0.5, eth0, weight 1, 00:05:05
+O>* 10.0.0.8/30 [110/30] via 10.2.0.5, eth0, weight 1, 00:05:05
+O>* 10.0.0.12/30 [110/30] via 10.2.0.5, eth0, weight 1, 00:05:05
+O>* 10.0.0.16/30 [110/40] via 10.2.0.5, eth0, weight 1, 00:05:05
+O>* 10.1.0.0/30 [110/40] via 10.2.0.5, eth0, weight 1, 00:04:03
+O>* 10.1.0.4/30 [110/40] via 10.2.0.5, eth0, weight 1, 00:04:03
+O>* 10.1.0.8/30 [110/50] via 10.2.0.5, eth0, weight 1, 00:04:03
+O>* 10.2.0.0/30 [110/20] via 10.2.0.5, eth0, weight 1, 00:05:00
+  *                      via 10.2.0.9, eth2, weight 1, 00:05:00
+O   10.2.0.4/30 [110/10] is directly connected, eth0, weight 1, 00:05:25
+O   10.2.0.8/30 [110/10] is directly connected, eth2, weight 1, 00:05:25
+O>* 192.168.1.0/24 [110/40] via 10.2.0.5, eth0, weight 1, 00:04:03
+O>* 192.168.2.0/24 [110/50] via 10.2.0.5, eth0, weight 1, 00:04:03
+O>* 192.168.3.0/24 [110/50] via 10.2.0.5, eth0, weight 1, 00:04:03
+O>* 192.168.4.0/24 [110/30] via 10.2.0.5, eth0, weight 1, 00:05:05
+O>* 192.168.5.0/24 [110/40] via 10.2.0.5, eth0, weight 1, 00:05:05
+O>* 192.168.6.0/24 [110/40] via 10.2.0.5, eth0, weight 1, 00:05:05
+O>* 192.168.7.0/24 [110/20] via 10.2.0.5, eth0, weight 1, 00:05:05
+O>* 192.168.8.0/24 [110/20] via 10.2.0.9, eth2, weight 1, 00:05:00
+O   192.168.9.0/24 [110/10] is directly connected, eth1, weight 1, 00:05:25
+
+R9# show interface brief
+! Cisco "show ip ospf interface brief" equivalent (part 1): interface / status / IP summary
+Interface       Status  VRF             Addresses
+---------       ------  ---             ---------
+eth0            up      default         10.2.0.6/30
+eth1            up      default         192.168.9.1/24
+eth2            up      default         10.2.0.10/30
+eth3            up      default         
+eth4            up      default         
+lo              up      default         9.9.9.9/32
+
+R9# show ip ospf interface
+! Cisco "show ip ospf interface brief" equivalent (part 2): OSPF area, cost, network type, state per interface
+eth0 is up
+  ifindex 6, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.2.0.6/30, Broadcast 10.2.0.7, Area 0.0.0.2
+  MTU mismatch detection: enabled
+  Router ID 9.9.9.9, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 0.151s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+eth1 is up
+  ifindex 9, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 192.168.9.1/24, Broadcast 192.168.9.255, Area 0.0.0.2
+  MTU mismatch detection: enabled
+  Router ID 9.9.9.9, Network Type BROADCAST, Cost: 10
+  Transmit Delay is 1 sec, State DR, Priority 1
+  Designated Router (ID) 9.9.9.9 Interface Address 192.168.9.1/24
+  No backup designated router on this network
+  Multicast group memberships: <None>
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    No Hellos (Passive interface)
+  Neighbor Count is 0, Adjacent neighbor count is 0
+eth2 is up
+  ifindex 12, MTU 1500 bytes, BW 10000 Mbit <UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.2.0.10/30, Broadcast 10.2.0.11, Area 0.0.0.2
+  MTU mismatch detection: enabled
+  Router ID 9.9.9.9, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 0.151s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+lo is up
+  ifindex 1, MTU 65536 bytes, BW 0 Mbit <UP,LOOPBACK,RUNNING>
+  Internet Address 9.9.9.9/32, Broadcast 9.9.9.9, Area 0.0.0.2
+  MTU mismatch detection: enabled
+  Router ID 9.9.9.9, Network Type LOOPBACK, Cost: 10
+  Transmit Delay is 1 sec, State Loopback, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: <None>
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in inactive
+  Neighbor Count is 0, Adjacent neighbor count is 0
+
+R9# show ip ospf
+! Cisco "show ip protocols" equivalent (part 1): router ID, ABR status, areas, SPF timers
+ OSPF Routing Process, Router ID: 9.9.9.9
+ Supports only single TOS (TOS0) routes
+ This implementation conforms to RFC2328
+ RFC1583Compatibility flag is disabled
+ OpaqueCapability flag is disabled
+ Initial SPF scheduling delay 0 millisec(s)
+ Minimum hold time between consecutive SPFs 50 millisec(s)
+ Maximum hold time between consecutive SPFs 5000 millisec(s)
+ Hold time multiplier is currently 1
+ SPF algorithm last executed 3m02s ago
+ Last SPF duration 101 usecs
+ SPF timer is inactive
+ LSA minimum interval 5000 msecs
+ LSA minimum arrival 1000 msecs
+ Write Multiplier set to 20 
+ Refresh timer 10 secs
+ Maximum multiple paths(ECMP) supported 64
+ Administrative distance 110
+ Number of external LSA 0. Checksum Sum 0x00000000
+ Number of opaque AS LSA 0. Checksum Sum 0x00000000
+ Number of areas attached to this router: 1
+ Area ID: 0.0.0.2
+   Shortcutting mode: Default, S-bit consensus: no
+   Number of interfaces in this area: Total: 4, Active: 4
+   Number of fully adjacent neighbors in this area: 2
+   Area has no authentication
+   Number of full virtual adjacencies going through this area: 0
+   SPF algorithm executed 13 times
+   Number of LSA 24
+   Number of router LSA 3. Checksum Sum 0x0001fbac
+   Number of network LSA 0. Checksum Sum 0x00000000
+   Number of summary LSA 21. Checksum Sum 0x0008fbde
+   Number of ASBR summary LSA 0. Checksum Sum 0x00000000
+   Number of NSSA LSA 0. Checksum Sum 0x00000000
+   Number of opaque link LSA 0. Checksum Sum 0x00000000
+   Number of opaque area LSA 0. Checksum Sum 0x00000000
+
+R9# show running-config ospfd
+! Cisco "show ip protocols" equivalent (part 2): "Routing for Networks" = network ... area ... statements, passive interfaces
+Building configuration...
+
+Current configuration:
+!
+frr version 8.4_git
+frr defaults traditional
+hostname R9
+!
+interface eth0
+ description to-R7
+ ip ospf network point-to-point
+exit
+!
+interface eth1
+ description LAN9
+ ip ospf passive
+exit
+!
+interface eth2
+ description to-R8
+ ip ospf network point-to-point
+exit
+!
+router ospf
+ ospf router-id 9.9.9.9
+ network 9.9.9.9/32 area 2
+ network 10.2.0.4/30 area 2
+ network 10.2.0.8/30 area 2
+ network 192.168.9.0/24 area 2
+exit
+!
+end
+
+R9# show ip ospf database
+       OSPF Router with ID (9.9.9.9)
+
+                Router Link States (Area 0.0.0.2)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Link count
+7.7.7.7        7.7.7.7          298 0x80000007 0x5666 5
+8.8.8.8        8.8.8.8          298 0x80000007 0xd6a8 6
+9.9.9.9        9.9.9.9          297 0x80000007 0xce9e 6
+
+                Summary Link States (Area 0.0.0.2)
+
+Link ID         ADV Router      Age  Seq#       CkSum  Route
+1.1.1.1        7.7.7.7          257 0x80000001 0x33f5 1.1.1.1/32
+2.2.2.2        7.7.7.7          257 0x80000001 0x69b1 2.2.2.2/32
+3.3.3.3        7.7.7.7          257 0x80000001 0x3bdb 3.3.3.3/32
+4.4.4.4        7.7.7.7          326 0x80000001 0x44e2 4.4.4.4/32
+5.5.5.5        7.7.7.7          320 0x80000001 0x7a9e 5.5.5.5/32
+6.6.6.6        7.7.7.7          318 0x80000001 0x4cc8 6.6.6.6/32
+7.7.7.7        7.7.7.7          337 0x80000001 0x55cf 7.7.7.7/32
+10.0.0.0       7.7.7.7          326 0x80000001 0xcc59 10.0.0.0/30
+10.0.0.4       7.7.7.7          337 0x80000001 0x40eb 10.0.0.4/30
+10.0.0.8       7.7.7.7          326 0x80000001 0x7ca1 10.0.0.8/30
+10.0.0.12      7.7.7.7          326 0x80000001 0x54c5 10.0.0.12/30
+10.0.0.16      7.7.7.7          320 0x80000001 0x907b 10.0.0.16/30
+10.1.0.0       7.7.7.7          257 0x80000001 0x25f5 10.1.0.0/30
+10.1.0.4       7.7.7.7          257 0x80000001 0xfc1a 10.1.0.4/30
+10.1.0.8       7.7.7.7          257 0x80000001 0x39cf 10.1.0.8/30
+192.168.1.0    7.7.7.7          257 0x80000001 0x09af 192.168.1.0/24
+192.168.2.0    7.7.7.7          257 0x80000001 0x624b 192.168.2.0/24
+192.168.3.0    7.7.7.7          257 0x80000001 0x5755 192.168.3.0/24
+192.168.4.0    7.7.7.7          326 0x80000001 0x833c 192.168.4.0/24
+192.168.5.0    7.7.7.7          320 0x80000001 0xdcd7 192.168.5.0/24
+192.168.6.0    7.7.7.7          318 0x80000001 0xd1e1 192.168.6.0/24

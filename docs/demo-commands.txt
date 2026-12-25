@@ -1,0 +1,200 @@
+=====================================================================
+ DEMO COMMANDS - Multi-Area OSPF Project (FRR 8.4 + VPCS, GNS3)
+=====================================================================
+
+---------------------------------------------------------------------
+0. BEFORE YOU START
+---------------------------------------------------------------------
+- GNS3: open gns3/multi-area-ospf.gns3 -> "Start all" -> wait 1-2 min.
+- Router: right-click -> "Auxiliary console" (gives a "/ #" shell).
+  !! NEVER press Ctrl+C in the MAIN console (double-click) - it stops the router.
+- PC: double-click the PC (VPCS console).
+
+Enter the router CLI:
+    vtysh
+Leave it:
+    exit
+
+Or run one command straight from the "/ #" shell:
+    vtysh -c 'show ip ospf neighbor'
+
+---------------------------------------------------------------------
+1. REQUIRED SHOW COMMANDS (run on any router, inside vtysh)
+---------------------------------------------------------------------
+  Cisco (brief)                  ->  FRR (what we run)
+  show ip ospf neighbor          ->  show ip ospf neighbor
+  show ip route ospf             ->  show ip route ospf
+  show ip ospf interface brief   ->  show interface brief
+                                     show ip ospf interface
+  show ip protocols              ->  show ip ospf
+                                     show running-config ospfd
+  show ip ospf database          ->  show ip ospf database
+  ping                           ->  from the PCs (section 3)
+
+Useful extras:
+    show ip route                       (whole table: C, O, L routes)
+    show ip route 192.168.9.0/24        (one route in detail)
+    show running-config                 (full config)
+    show ip ospf interface eth0         (one interface: area, cost, timers)
+    show ip ospf database router        (Type 1 LSAs only)
+    show ip ospf database summary       (Type 3 LSAs only)
+    show ip ospf route                  (OSPF's own view, split by area)
+    show ip ospf border-routers         (where the ABRs are)
+
+What to show on which router:
+    R1 / R7  -> show ip ospf             ("This router is an ABR", 2 areas)
+    R1       -> show ip ospf neighbor    (3 neighbors: 4.4.4.4, 2.2.2.2, 3.3.3.3, all Full/-)
+    R4       -> show ip ospf neighbor    (4 neighbors: R1, R7, R5, R6)
+    R1       -> show ip route ospf       (ECMP: 10.1.0.8/30 via R2 AND via R3)
+    any      -> show ip ospf database    (Type 1 + Type 3, no Type 2)
+
+---------------------------------------------------------------------
+2. PC (VPCS) COMMANDS
+---------------------------------------------------------------------
+    show ip                         (PC's IP / gateway)
+    ping 192.168.9.10               (5 pings by default)
+    ping 192.168.9.10 -c 3          (3 pings)
+    ping 192.168.4.10 -c 20         (longer ping, used during link failure)
+    ping 192.168.4.10 -t            (continuous; stop with Ctrl+C - OK on a PC)
+    trace 192.168.9.10              (shows each router hop)
+    ping 9.9.9.9                    (ping a router loopback)
+
+PC addressing (if a PC lost its IP):
+    ip 192.168.N.10/24 192.168.N.1  (N = PC number)
+    save
+
+---------------------------------------------------------------------
+3. REACHABILITY DEMO (all LANs)
+---------------------------------------------------------------------
+From PC1 (area 1):
+    ping 192.168.2.10 -c 3      (same area)
+    ping 192.168.5.10 -c 3      (area 0)
+    ping 192.168.9.10 -c 3      (area 2)
+    trace 192.168.9.10
+      expected: 192.168.1.1 -> 10.0.0.1 -> 10.0.0.6 -> 10.2.0.6 -> 192.168.9.10
+From PC9 (area 2):
+    ping 192.168.1.10 -c 3
+    trace 192.168.1.10
+From PC5 (area 0):
+    ping 192.168.1.10 -c 3
+    ping 192.168.9.10 -c 3
+
+On R1, the route PC1 -> PC9 uses:
+    show ip route 192.168.9.0/24     (expected: [110/40] via 10.0.0.1, eth0)
+
+---------------------------------------------------------------------
+4. LINK-FAILURE DEMO (Question 5)
+---------------------------------------------------------------------
+!! Do NOT run "write memory" while a link is shut down.
+
+--- Test A: area 1, R1-R2 link (on R2) ---
+PC2:   ping 192.168.1.10 -t
+R2:    show ip route 192.168.1.0/24          (before: via 10.1.0.1 eth0, cost 20)
+       configure terminal
+       interface eth0
+       shutdown
+       end
+       show ip ospf neighbor                 (1.1.1.1 gone)
+       show ip route 192.168.1.0/24          (after: via 10.1.0.10 eth2, cost 30)
+       configure terminal
+       interface eth0
+       no shutdown
+       end
+       show ip route 192.168.1.0/24          (back to via R1, cost 20)
+
+--- Test B: area 0, R4-R5 link (on R5) ---
+PC5:   ping 192.168.4.10 -t
+R5:    show ip route 192.168.4.0/24          (before: via 10.0.0.9 eth0, cost 20)
+       configure terminal
+       interface eth0
+       shutdown
+       end
+       show ip ospf neighbor                 (4.4.4.4 gone)
+       show ip route 192.168.4.0/24          (after: via 10.0.0.18 eth2, cost 30)
+       configure terminal
+       interface eth0
+       no shutdown
+       end
+
+--- Test C: ABR uplink R1-R4 (on R1) - no alternative path ---
+PC1:   ping 192.168.4.10 -t                  (fails during the failure)
+R1:    show ip route 192.168.4.0/24          (before: via 10.0.0.1 eth0, cost 20)
+       configure terminal
+       interface eth0
+       shutdown
+       end
+       show ip route 192.168.4.0/24          (after: no route - area 1 cut off)
+       show ip route ospf                    (only area 1 networks left)
+PC2:   ping 192.168.3.10 -c 3                (inside area 1 still works)
+R1:    configure terminal
+       interface eth0
+       no shutdown
+       end
+
+Alternative way to break a link (slow detection, ~40 s Dead timer):
+    GNS3: right-click the link -> Suspend   /   -> Resume
+
+---------------------------------------------------------------------
+5. "WHAT IF" COMMANDS (if the examiner asks to change something)
+---------------------------------------------------------------------
+Change a link cost (force a different path):
+    configure terminal
+    interface eth0
+    ip ospf cost 50
+    end
+    show ip route ospf
+  undo:   interface eth0  ->  no ip ospf cost
+
+Change Hello / Dead timers (must match on both ends!):
+    interface eth0
+    ip ospf hello-interval 5
+    ip ospf dead-interval 20
+  undo:   no ip ospf hello-interval  /  no ip ospf dead-interval
+
+Make an interface passive / not passive:
+    interface eth3
+    ip ospf passive
+    no ip ospf passive
+
+Reset OSPF adjacencies (recalculate everything):
+    clear ip ospf process
+
+Route summarisation on an ABR (e.g. R1, area 1):
+    router ospf
+    area 1 range 192.168.0.0/22
+  undo:   no area 1 range 192.168.0.0/22
+
+Where the R1 OSPF config lives:
+    router ospf
+     ospf router-id 1.1.1.1
+     network 1.1.1.1/32 area 0
+     network 10.0.0.0/30 area 0
+     network 10.1.0.0/30 area 1
+     network 10.1.0.4/30 area 1
+     network 192.168.1.0/24 area 1
+
+---------------------------------------------------------------------
+6. SAVING (only if you changed config on purpose and want to keep it)
+---------------------------------------------------------------------
+From the "/ #" shell:
+    vtysh -c 'write memory'
+    vtysh -c 'show running-config ospfd' 2>/dev/null | sed -n '/^frr version/,$p' > /etc/frr/ospfd.conf
+    chown frr:frr /etc/frr/ospfd.conf; chmod 600 /etc/frr/ospfd.conf
+
+---------------------------------------------------------------------
+7. QUICK REFERENCE - INTERFACES
+---------------------------------------------------------------------
+R1: eth0->R4 10.0.0.2   eth1->R2 10.1.0.1   eth2->R3 10.1.0.5   eth3 LAN1
+R2: eth0->R1 10.1.0.2   eth1 LAN2           eth2->R3 10.1.0.9
+R3: eth0->R1 10.1.0.6   eth1 LAN3           eth2->R2 10.1.0.10
+R4: eth0->R1 10.0.0.1   eth1->R7 10.0.0.5   eth2->R5 10.0.0.9   eth3->R6 10.0.0.13  eth4 LAN4
+R5: eth0->R4 10.0.0.10  eth1 LAN5           eth2->R6 10.0.0.17
+R6: eth0->R4 10.0.0.14  eth1 LAN6           eth2->R5 10.0.0.18
+R7: eth0->R4 10.0.0.6   eth1->R8 10.2.0.1   eth2->R9 10.2.0.5   eth3 LAN7
+R8: eth0->R7 10.2.0.2   eth1 LAN8           eth2->R9 10.2.0.9
+R9: eth0->R7 10.2.0.6   eth1 LAN9           eth2->R8 10.2.0.10
+
+LANs: 192.168.N.0/24, router .1, PC .10     Loopbacks / router IDs: N.N.N.N/32
+
+If anything breaks live, show the saved results:
+    results/show-commands.txt, results/ping-tests.txt, results/link-failure-tests.txt

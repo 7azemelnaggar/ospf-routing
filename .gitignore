@@ -1,0 +1,15 @@
+# GNS3 runtime data and backups
+project-files/
+*.gns3.bak*
+*.gns3.backup
+*.gns3.tmp
+*.gns3project
+
+# Office and OS files
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local tool settings
+.claude/
